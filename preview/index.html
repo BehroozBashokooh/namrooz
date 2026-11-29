@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نام‌روز — سه طرح</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@500;600&family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" id="skin" href="skin-nuskha.css">
+<style>
+/* نوار انتخاب طرح — در همهٔ پوسته‌ها یکسان می‌ماند */
+#skinbar{position:fixed;inset:auto 0 0 0;z-index:9999;display:flex;flex-wrap:wrap;gap:.3rem;
+  justify-content:center;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom,0px));
+  background:#11131A;border-top:1px solid #2B3242;font-family:Vazirmatn,system-ui,sans-serif}
+#skinbar b{color:#8C97AC;font-size:.74rem;font-weight:400;align-self:center;margin-inline-end:.3rem}
+#skinbar button{font:inherit;font-size:.8rem;color:#D8DEEA;background:#1B2130;border:1px solid #2F3747;
+  border-radius:7px;padding:.28rem .7rem;cursor:pointer}
+#skinbar button:hover{border-color:#4FBEC0}
+#skinbar button[aria-pressed="true"]{background:#4FBEC0;color:#11131A;border-color:#4FBEC0;font-weight:500}
+body{padding-bottom:4.5rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="beyt">
+      <span>سر سال نو <b class="epi-key">هرمز فرودین</b></span>
+      <span>برآسوده از رنج روی زمین</span>
+    </p>
+    <h1>نام‌روز</h1>
+    <p class="tagline">سال ایرانی، روز به روز: هر روز نامی دارد، و آنجا که نام روز با نام ماه یکی شود، جشن است.</p>
+  </header>
+
+  <div class="barwrap">
+    <div class="bar">
+      <div class="grp"><button class="step">‹</button><span class="lab y" id="y">۱۴۰۵</span><button class="step">›</button></div>
+      <div class="grp"><button class="step">‹</button><span class="lab m" id="m">آذر</span><button class="step">›</button></div>
+      <div class="grp"><button class="step">‹</button><span class="lab d" id="d">۸</span><button class="step">›</button></div>
+      <button id="today-btn">امروز</button>
+      <div class="spacer"></div>
+      <div class="seg"><button aria-pressed="true">تقویم رسمی</button><button aria-pressed="false">زرتشتی ۳۰+۵</button></div>
+    </div>
+    <nav class="menu">
+      <a class="on" href="#">چرخ سال</a><a href="#">نمای ماه</a><a href="#">سی نام روز</a>
+      <a href="#">روز شما</a><a href="#">جشن‌ها</a><a href="#">افزودن به تقویم</a>
+    </nav>
+  </div>
+
+  <section class="sec-anchor">
+    <div class="plate-wrap">
+      <svg id="wheel" viewBox="0 0 980 980" role="img" aria-label="چرخ سال"></svg>
+      <div class="hub" id="hub"></div>
+    </div>
+    <div class="legend">
+      <span><i class="k-month"></i> حلقهٔ بیرونی: ماه‌ها</span>
+      <span><i class="k-jashn"></i> خار زرین: جشن نام‌روز</span>
+      <span><i class="k-gahan"></i> نوار فیروزه‌ای: گاهنبار</span>
+      <span><i class="k-today"></i> عقربه: امروز</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>نمای ماه</h2>
+    <p class="lede">همان سال، این بار روز به روز. نام هر روز زیر شمارهٔ آن آمده است؛ روز ۳۱ در خوانش رسمی نام باستانی ندارد.</p>
+    <div class="card">
+      <div class="month-head"><span class="lab" id="month-name">آذر ۱۴۰۵</span></div>
+      <div class="head"><span>شنبه</span><span>یک‌شنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنج‌شنبه</span><span>جمعه</span></div>
+      <div class="cal" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>سی نام روز</h2>
+    <p class="lede">نام‌ها از امشاسپندان و ایزدان‌اند. دوازده‌تاشان با نام ماه‌ها مشترک است؛ همان‌ها جشن می‌سازند.</p>
+    <div class="names" id="name-list"></div>
+  </section>
+
+  <section class="sec">
+    <h2>جشن‌های نام‌روز</h2>
+    <p class="lede">هر جشن در دو خوانش جای دیگری دارد. ستون پررنگ، خوانشی است که اکنون انتخاب کرده‌اید.</p>
+    <div class="scroll"><table id="feast-table"></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>دو خوانش، یک سال</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+</div>
+
+<div id="skinbar">
+  <b>طرح:</b>
+  <button data-skin="skin-nuskha.css" aria-pressed="true">نسخهٔ خطی</button>
+  <button data-skin="skin-ostorlab.css" aria-pressed="false">اسطرلاب</button>
+  <button data-skin="skin-gereh.css" aria-pressed="false">کاشی و گره</button>
+  <button data-skin="../assets/css/app.css" aria-pressed="false">نسخهٔ کنونی</button>
+</div>
+
+<script src="../assets/js/jalali.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/calendar.js"></script>
+<script src="../assets/js/wheel.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* طرح ۱ — نسخهٔ خطی
+   کاغذ و مرکب به‌جای کارت و جعبه: جدول‌کشی با خط مویی، ستون هامش برای
+   توضیح‌ها، سرلوح زر بر لاجورد بالای هر بخش، و تیترها به نستعلیق. */
+
+:root{
+  --paper:#F4EEE0; --paper-2:#EDE5D3; --rule:#CBBB9E; --rule-soft:#DFD3BB;
+  --ink:#2A2016; --ink-2:#6A5B45; --ink-3:#9A8A6E;
+  --lapis:#1C3768; --gold:#9A7220; --teal:#2E7D74;
+  --display:Gulzar,"Noto Nastaliq Urdu","Markazi Text",serif;
+  --ui:Vazirmatn,"SF Arabic",system-ui,sans-serif;
+  --plate:#EFE7D5; --plate-2:#E6DCC4; --plate-line:#C6B693;
+  --plate-ink:#2A2016; --plate-ink-2:#6A5B45;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15110A; --paper-2:#1D1810; --rule:#3E3523; --rule-soft:#2C2518;
+    --ink:#EADFC7; --ink-2:#A89673; --ink-3:#7A6B50;
+    --lapis:#7D9AD6; --gold:#D4A63F; --teal:#5FB3A8;
+    --plate:#1A150D; --plate-2:#221C12; --plate-line:#453A25;
+    --plate-ink:#EADFC7; --plate-ink-2:#A89673;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.7;
+  font-variant-numeric:tabular-nums;
+  background-image:
+    repeating-linear-gradient(94deg, rgba(120,95,55,.022) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(4deg, rgba(120,95,55,.018) 0 1px, transparent 1px 6px);
+}
+.wrap{max-width:1180px;margin-inline:auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+h1,h2,h3{margin:0;font-weight:500}
+p{margin:0}
+a{color:var(--lapis)}
+.muted,.lede{color:var(--ink-2)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* سربرگ */
+.hero{text-align:center;padding-block:3rem 1.2rem}
+.beyt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.6em;margin:0;
+  font-family:var(--display);font-size:clamp(1.5rem,4.4vw,2.8rem);line-height:2.7;color:var(--ink)}
+.epi-key{font-weight:inherit;color:var(--gold)}
+.hero h1{font-family:var(--ui);font-size:.95rem;font-weight:500;letter-spacing:.42em;
+  text-transform:none;color:var(--ink-3);margin-top:1rem}
+.tagline{color:var(--ink-2);font-size:.9rem;max-width:56ch;margin:.5rem auto 0}
+
+/* نوار و منو — بدون جعبه، فقط دو خط */
+.barwrap{position:sticky;top:0;z-index:20;background:var(--paper);margin-block:1.6rem 0;padding-block:.4rem}
+.bar{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center;
+  border-block:1px solid var(--rule);padding:.5rem 0}
+.grp{display:flex;align-items:center;gap:.15rem}
+button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:.2rem .45rem}
+.step{color:var(--ink-3);font-size:1.15rem;line-height:1}
+.step:hover{color:var(--gold)}
+.lab{font-family:var(--display);font-size:1.5rem;line-height:1.1;padding-inline:.2rem}
+.lab.y{min-width:3.6rem;text-align:center}
+.lab.m{min-width:4.8rem;text-align:center}
+.lab.d{min-width:2rem;text-align:center}
+#today-btn{border:1px solid var(--rule);padding:.18rem .7rem;color:var(--ink-2);font-size:.85rem}
+#today-btn:hover{border-color:var(--gold);color:var(--gold)}
+.spacer{flex:1 1 auto}
+.seg{display:flex;border:1px solid var(--rule)}
+.seg button{font-size:.82rem;color:var(--ink-2);padding:.2rem .7rem}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:var(--paper)}
+.menu{display:flex;gap:1rem;overflow-x:auto;padding:.5rem 0 .1rem}
+.menu a{flex:0 0 auto;font-size:.82rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;
+  padding-bottom:.25rem;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink)}
+.menu a.on{color:var(--ink);border-bottom-color:var(--gold)}
+
+/* بخش‌ها: ستون اصلی + هامش */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 12.5rem;column-gap:2.4rem;
+  margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(--rule)}
+.sec>*{grid-column:1}
+.sec>h2{grid-row:1;font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);
+  line-height:2.3;color:var(--ink)}
+.sec>h2::before{content:"";display:block;height:14px;margin-bottom:.5rem;
+  background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Crect width='36' height='14' fill='%231C3768'/%3E%3Cg stroke='%23C79A3A' stroke-width='1' fill='none'%3E%3Cpath d='M0 7 L7 0 L14 7 L7 14 Z'/%3E%3Cpath d='M14 7 L21 0 L28 7 L21 14 Z'/%3E%3Cpath d='M28 7 L35 0 M28 7 L35 14 M0 7 L-7 0 M0 7 L-7 14'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.sec>.lede{grid-column:2;grid-row:1/span 20;align-self:start;font-size:.8rem;line-height:1.75;
+  color:var(--ink-2);border-inline-start:1px solid var(--rule);padding-inline-start:1rem;padding-top:1.4rem}
+.card{background:none;border:0;border-radius:0;padding:0}
+.sec-anchor{margin-top:1.6rem}
+
+/* چرخ — نقشی به مرکب روی کاغذ */
+.plate-wrap{position:relative;container-type:inline-size;max-width:700px;margin:0 auto;aspect-ratio:1;
+  border-radius:50%;background:var(--plate);box-shadow:0 0 0 1px var(--rule), 0 10px 34px rgba(60,45,20,.14)}
+#wheel{width:100%;height:auto;display:block;color:var(--gold)}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:41%;text-align:center;
+  color:var(--plate-ink);pointer-events:none}
+.hub-kicker{font-size:clamp(9px,1.9cqw,15px);color:var(--plate-ink-2)}
+.hub-name{font-family:var(--display);font-size:clamp(24px,6.6cqw,54px);line-height:1.9;color:var(--ink)}
+.hub-mean{font-size:clamp(9px,1.95cqw,15px);color:var(--plate-ink-2)}
+.hub-badges{display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;margin-top:.5em}
+.badge{font-size:clamp(8px,1.7cqw,13px);padding:.05em .45em;border:1px solid var(--rule);color:var(--ink-2)}
+.badge.jashn{background:var(--gold);color:var(--paper);border-color:var(--gold)}
+.badge.gahan{color:var(--teal);border-color:var(--teal)}
+.hub-foot,.hub-alt{font-size:clamp(8px,1.7cqw,13px);color:var(--plate-ink-2);margin-top:.35em}
+.hub-alt b{color:var(--ink);font-weight:500}
+.w-plate{fill:var(--plate)}
+.w-disc{fill:var(--plate-2)}
+.w-girih{color:var(--gold);opacity:.16}
+.w-season{opacity:.22}
+.w-season.s0{fill:#3F7D4F}.w-season.s1{fill:#C08A1E}.w-season.s2{fill:#A9552A}.w-season.s3{fill:#3A6098}
+.w-season-label{font-family:var(--ui);font-size:13px;fill:var(--ink-2);font-weight:500}
+.w-gahan{fill:var(--teal);opacity:.45}
+.w-tick{stroke:var(--ink-3);stroke-width:1;opacity:.55}
+.w-tick.fifth{opacity:.85}
+.w-tick.jashn{stroke:var(--gold);stroke-width:2.6;opacity:1}
+.w-month{fill:none;stroke:var(--plate-line);stroke-width:1}
+.w-month.alt{fill:rgba(28,55,104,.055)}
+.w-month.panje{fill:rgba(154,114,32,.2)}
+.w-month-label{font-family:var(--display);font-size:24px;fill:var(--ink)}
+.w-feast-dot{fill:var(--gold)}
+.w-feast-label{font-family:var(--ui);font-size:17px;fill:var(--gold);font-weight:500}
+.w-leader{stroke:var(--gold);stroke-width:1;opacity:.5}
+.w-hand{stroke:var(--lapis);stroke-width:2}
+.w-hand-dot{fill:var(--lapis);stroke:var(--plate);stroke-width:2}
+.w-hub-dot{fill:var(--lapis)}
+.w-hover{fill:var(--ink);opacity:.06}
+.w-sel{fill:var(--lapis);opacity:.16}
+.w-hit{fill:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;justify-content:center;margin-top:1.1rem;
+  color:var(--ink-3);font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:14px;height:3px;display:inline-block}
+.legend .k-jashn{background:#9A7220}.legend .k-gahan{background:#2E7D74}
+.legend .k-month{background:#1C3768}.legend .k-today{background:#1C3768;height:10px;width:2px}
+
+/* نمای ماه — جدول‌کشی، نه کارت */
+.month-head{margin-bottom:.7rem}
+.month-head .lab{font-size:1.7rem}
+.head{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:.2rem}
+.head span{text-align:center;font-size:.74rem;color:var(--ink-3);letter-spacing:.05em}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:0;
+  border-top:1px solid var(--rule);border-inline-end:1px solid var(--rule-soft)}
+.cell{min-width:0;min-height:5.2rem;text-align:start;background:none;border:0;border-radius:0;
+  border-block-end:1px solid var(--rule-soft);border-inline-start:1px solid var(--rule-soft);
+  padding:.4rem .55rem;display:grid;gap:1px 6px;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"num . greg" "nm nm nm" "fest fest fest";align-content:start;cursor:pointer}
+.cell:hover{background:rgba(154,114,32,.07)}
+.cell.blank{border-block-end-color:transparent;min-height:0}
+.cell.off{color:var(--ink-3)}
+.cell.now{box-shadow:inset 0 0 0 2px var(--lapis)}
+.cell[aria-pressed="true"]{background:rgba(28,55,104,.08)}
+.cell.jashn{background:rgba(154,114,32,.11)}
+.cell.gahan{background:rgba(46,125,116,.09)}
+.wd{display:none}
+.abjad{display:none}
+.num{grid-area:num;font-family:var(--display);font-size:1.5rem;line-height:1.6}
+.greg{grid-area:greg;font-size:.65rem;color:var(--ink-3);direction:ltr;unicode-bidi:isolate;padding-top:.5rem}
+.nm{grid-area:nm;font-size:.78rem;color:var(--ink-2);overflow-wrap:anywhere}
+.nm b{font-weight:500;color:var(--ink)}
+.fest{grid-area:fest;font-size:.7rem;color:var(--gold);font-weight:500;margin-top:.1rem}
+.fest:empty{display:none}
+.cell.gahan .fest{color:var(--teal)}
+
+/* سی نام روز — فهرستِ خط‌کشیده */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 2.4rem}
+.name-card{display:grid;grid-template-columns:1.8rem auto;width:100%;text-align:start;
+  background:none;border:0;border-block-end:1px solid var(--rule-soft);border-radius:0;
+  padding:.5rem .1rem;cursor:pointer;color:inherit;font:inherit;column-gap:.3rem}
+.name-card:hover{background:rgba(154,114,32,.06)}
+.name-card .i{color:var(--ink-3);font-size:.78rem;grid-row:1}
+.name-card .t{font-family:var(--display);font-size:1.25rem;line-height:1.7}
+.name-card .m{grid-column:2;color:var(--ink-2);font-size:.78rem;line-height:1.5}
+.name-card.is-jashn .t{color:var(--gold)}
+
+/* جدول */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:30rem}
+th,td{text-align:start;padding:.45rem .7rem .45rem 0;white-space:nowrap}
+th{color:var(--gold);font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  border-bottom:1px solid var(--rule)}
+td{border-bottom:1px solid var(--rule-soft)}
+td.nm{font-weight:500}
+td.on{color:var(--lapis);font-weight:500}
+tbody tr:hover{background:rgba(154,114,32,.05)}
+
+/* یادداشت‌ها */
+.notes{display:grid;gap:1rem;max-width:66ch}
+.note{background:none;border:0;border-radius:0;border-inline-start:2px solid var(--rule);padding:0 1rem}
+.note b{font-weight:500;color:var(--ink)}
+.note p{font-size:.88rem;color:var(--ink-2);margin-top:.1rem}
+
+@media (max-width:900px){
+  .sec{grid-template-columns:1fr}
+  .sec>.lede{grid-column:1;grid-row:auto;border:0;padding:0 0 .8rem;font-size:.86rem}
+}
+@media (max-width:620px){
+  .beyt{flex-direction:column;gap:0;font-size:clamp(1.3rem,6.6vw,1.9rem);line-height:2.4}
+  .head{display:none}
+  .cal{grid-template-columns:1fr;border-inline-end:0}
+  .cell{min-height:0;grid-template-columns:4rem auto 1fr auto;
+    grid-template-areas:"wd num nm greg" "fest fest fest fest";align-items:baseline;border-inline-start:0}
+  .cell.blank{display:none}
+  .wd{display:block;grid-area:wd;font-size:.74rem;color:var(--ink-3)}
+  .num{font-size:1.2rem}
+  .greg{padding-top:0}
+}

@@ -1,0 +1,203 @@
+/* طرح ۲ — اسطرلاب
+   صفحهٔ برنجی حکاکی‌شده: زمینهٔ تیرهٔ همیشگی، خط‌های کنده‌کاری با لبهٔ روشن و
+   سایهٔ تیره، ارقام ابجد کنار ارقام فارسی، و هیچ گوشهٔ گردی. */
+
+:root{
+  --bg:#15120C; --panel:#1F1A11; --panel-2:#272015; --well:#100D08;
+  --edge:#3E3422; --hi:rgba(255,236,190,.09); --lo:rgba(0,0,0,.55);
+  --brass:#C9A227; --brass-2:#8D7021; --patina:#6FA39A; --copper:#B4733A;
+  --ink:#E9DEC3; --ink-2:#A89673; --ink-3:#7B6C51;
+  --display:"Markazi Text","SF Arabic",serif;
+  --ui:Vazirmatn,"SF Arabic",system-ui,sans-serif;
+  --nasta:Gulzar,"Noto Nastaliq Urdu",serif;
+  --plate:#17130C; --plate-2:#201A11; --plate-line:#4A3D26;
+  --plate-ink:#E9DEC3; --plate-ink-2:#A89673;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.65;
+  font-variant-numeric:tabular-nums;
+  background-image:
+    repeating-linear-gradient(112deg, rgba(255,240,200,.016) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 50% -10%, rgba(201,162,39,.07), transparent 60%);
+}
+.wrap{max-width:1120px;margin-inline:auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+h1,h2,h3{margin:0}
+p{margin:0}
+a{color:var(--patina)}
+.muted,.lede{color:var(--ink-2)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.engraved{box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo)}
+
+/* سربرگ */
+.hero{text-align:center;padding-block:2.8rem 1rem}
+.beyt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.4em;margin:0;
+  font-family:var(--nasta);font-size:clamp(1.45rem,4.2vw,2.6rem);line-height:2.6;
+  color:var(--brass);text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.epi-key{font-weight:inherit;color:var(--patina)}
+.hero h1{font-family:var(--ui);font-weight:700;font-size:1rem;letter-spacing:.5em;
+  color:var(--ink-3);margin-top:1rem}
+.tagline{color:var(--ink-2);font-size:.88rem;max-width:56ch;margin:.5rem auto 0}
+
+/* نوار ابزار — ریل برنجی */
+.barwrap{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,transparent);
+  padding-block:.5rem;margin-block:1.2rem 0}
+.bar{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;padding:.45rem .6rem;
+  background:linear-gradient(160deg,#241E14,#1A160E);border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 3px 10px rgba(0,0,0,.5)}
+.grp{display:flex;align-items:center;gap:.2rem}
+button{font:inherit;color:var(--ink);cursor:pointer;
+  background:linear-gradient(170deg,#2A2317,#1D180F);border:1px solid var(--edge);
+  padding:.22rem .6rem;box-shadow:inset 0 1px 0 var(--hi), 0 1px 2px rgba(0,0,0,.5)}
+button:hover{border-color:var(--brass-2);color:var(--brass)}
+button:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.step{font-size:1.05rem;line-height:1.15;padding-inline:.5rem}
+.lab{font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--brass);
+  padding-inline:.35rem;text-align:center}
+.lab.y{min-width:3.4rem}.lab.m{min-width:4.6rem}.lab.d{min-width:1.9rem}
+.spacer{flex:1 1 auto}
+.seg{display:flex;border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi)}
+.seg button{border:0;font-size:.8rem;color:var(--ink-2);box-shadow:none;background:none}
+.seg button[aria-pressed="true"]{background:linear-gradient(170deg,#C9A227,#8D7021);color:#15120C;font-weight:700}
+.menu{display:flex;gap:.2rem;overflow-x:auto;padding:.45rem 0 .1rem}
+.menu a{flex:0 0 auto;font-size:.79rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;
+  padding:.2rem .6rem;border:1px solid transparent;letter-spacing:.03em}
+.menu a:hover{color:var(--brass);border-color:var(--edge)}
+.menu a.on{background:linear-gradient(170deg,#C9A227,#8D7021);color:#15120C;font-weight:500;border-color:var(--brass-2)}
+
+/* بخش‌ها — صفحه‌های حکاکی‌شده */
+.sec{margin-top:2.6rem}
+.sec>h2{font-family:var(--ui);font-weight:700;font-size:1.25rem;letter-spacing:.14em;
+  color:var(--brass);padding-bottom:.4rem;border-bottom:1px solid var(--edge);
+  box-shadow:0 1px 0 var(--hi);margin-bottom:.1rem;display:flex;align-items:center;gap:.6rem}
+.sec>h2::after{content:"";flex:1 1 auto;height:5px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5'%3E%3Cpath d='M0 2.5 L3 0 L6 2.5 L3 5 Z M6 2.5 L9 0 L12 2.5 L9 5 Z' fill='none' stroke='%238D7021' stroke-width='.7'/%3E%3C/svg%3E") repeat-x;opacity:.8}
+.sec>.lede{font-size:.86rem;max-width:62ch;margin:.7rem 0 1rem}
+.card{background:linear-gradient(155deg,#221C12,#1A150E);border:1px solid var(--edge);
+  border-radius:2px;padding:1rem;
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 4px 12px rgba(0,0,0,.45)}
+.sec-anchor{margin-top:1.4rem}
+
+/* چرخ — صفحهٔ برنجی با طوق */
+.plate-wrap{position:relative;container-type:inline-size;max-width:700px;margin:1rem auto;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle at 36% 26%, #241D13, #130F09 72%);
+  box-shadow:0 0 0 2px #3E3422, 0 0 0 9px #1C170F, 0 0 0 10px #51421F,
+             inset 0 2px 10px rgba(0,0,0,.6), 0 22px 54px rgba(0,0,0,.6)}
+#wheel{width:100%;height:auto;display:block;color:var(--brass)}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:41%;text-align:center;
+  color:var(--plate-ink);pointer-events:none}
+.hub-kicker{font-size:clamp(9px,1.9cqw,15px);color:var(--plate-ink-2);letter-spacing:.06em}
+.hub-name{font-family:var(--nasta);font-size:clamp(22px,6cqw,48px);line-height:2;color:var(--brass);
+  text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.hub-mean{font-size:clamp(9px,1.9cqw,15px);color:var(--plate-ink-2)}
+.hub-badges{display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;margin-top:.5em}
+.badge{font-size:clamp(8px,1.7cqw,13px);padding:.05em .45em;border:1px solid var(--edge);
+  color:var(--ink-2);box-shadow:inset 0 1px 0 var(--hi)}
+.badge.jashn{background:linear-gradient(170deg,#C9A227,#8D7021);color:#15120C;border-color:var(--brass-2)}
+.badge.gahan{color:var(--patina);border-color:var(--patina)}
+.hub-foot,.hub-alt{font-size:clamp(8px,1.7cqw,13px);color:var(--plate-ink-2);margin-top:.35em}
+.hub-alt b{color:var(--ink);font-weight:500}
+.w-plate{fill:none}
+.w-disc{fill:rgba(0,0,0,.25)}
+.w-girih{color:var(--brass-2);opacity:.2}
+.w-season{opacity:.3}
+.w-season.s0{fill:#5E7A4A}.w-season.s1{fill:#A98426}.w-season.s2{fill:#8C5A2E}.w-season.s3{fill:#4C6B78}
+.w-season-label{font-family:var(--ui);font-size:13px;fill:#120F09;font-weight:700;letter-spacing:.08em}
+.w-gahan{fill:var(--patina);opacity:.5}
+.w-tick{stroke:#9A8A66;stroke-width:1;opacity:.5}
+.w-tick.fifth{opacity:.85;stroke-width:1.3}
+.w-tick.jashn{stroke:var(--brass);stroke-width:2.6;opacity:1}
+.w-month{fill:rgba(255,235,190,.028);stroke:#4A3D26;stroke-width:1}
+.w-month.alt{fill:rgba(0,0,0,.25)}
+.w-month.panje{fill:rgba(201,162,39,.22)}
+.w-month-label{font-family:var(--ui);font-size:20px;font-weight:500;fill:var(--ink);letter-spacing:.06em}
+.w-feast-dot{fill:var(--brass)}
+.w-feast-label{font-family:var(--ui);font-size:16px;fill:var(--brass);letter-spacing:.04em}
+.w-leader{stroke:var(--brass-2);stroke-width:1;opacity:.6}
+.w-hand{stroke:var(--patina);stroke-width:2}
+.w-hand-dot{fill:var(--patina);stroke:#130F09;stroke-width:2}
+.w-hub-dot{fill:var(--brass)}
+.w-hover{fill:#FFE9B0;opacity:.07}
+.w-sel{fill:var(--patina);opacity:.22}
+.w-hit{fill:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:center;margin-top:1rem;
+  color:var(--ink-3);font-size:.78rem;letter-spacing:.03em}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:14px;height:3px;display:inline-block}
+.legend .k-jashn{background:#C9A227}.legend .k-gahan{background:#6FA39A}
+.legend .k-month{background:#4A3D26}.legend .k-today{background:#6FA39A;height:10px;width:2px}
+
+/* نمای ماه — خانه‌های کنده‌کاری‌شده با ارقام ابجد */
+.month-head{margin-bottom:.8rem}
+.month-head .lab{font-size:1.6rem}
+.head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.head span{text-align:center;font-size:.72rem;color:var(--ink-3);letter-spacing:.08em}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal,.head{direction:rtl}
+.cell{min-width:0;min-height:5.3rem;text-align:start;border-radius:2px;cursor:pointer;
+  background:linear-gradient(165deg,#1F1A11,#171309);border:1px solid #30291B;color:var(--ink);
+  box-shadow:inset 0 1px 0 var(--hi), 0 1px 2px rgba(0,0,0,.4);
+  padding:.4rem .5rem;display:grid;gap:1px 6px;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"num . greg" "nm nm nm" "fest fest fest";align-content:start}
+.cell:hover{border-color:var(--brass-2)}
+.cell.blank{background:none;border-color:transparent;box-shadow:none;min-height:0}
+.cell.off{opacity:.5}
+.cell.now{border-color:var(--patina);box-shadow:inset 0 0 0 1px var(--patina)}
+.cell[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--brass)}
+.cell.jashn{background:linear-gradient(165deg,#3A2E12,#241C0B);border-color:var(--brass-2)}
+.cell.gahan{background:linear-gradient(165deg,#15282A,#101E20);border-color:#2E4A4A}
+.wd{display:none}
+.num{grid-area:num;font-family:var(--display);font-size:1.4rem;line-height:1.2;color:var(--brass)}
+.abjad{display:inline-block;font-family:var(--ui);font-size:.5em;color:var(--ink-3);
+  margin-inline-start:.35em;vertical-align:.45em;letter-spacing:.02em}
+.greg{grid-area:greg;font-size:.64rem;color:var(--ink-3);direction:ltr;unicode-bidi:isolate;padding-top:.35rem}
+.nm{grid-area:nm;font-size:.78rem;color:var(--ink-2);overflow-wrap:anywhere}
+.nm b{font-weight:500;color:var(--ink)}
+.fest{grid-area:fest;font-size:.68rem;margin-top:.15rem;padding:.02rem .3rem;justify-self:start;
+  background:linear-gradient(170deg,#C9A227,#8D7021);color:#15120C;border-radius:1px;font-weight:500}
+.fest:empty{display:none}
+.cell.gahan .fest{background:none;color:var(--patina);padding-inline:0}
+
+/* نام‌ها */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:4px}
+.name-card{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);cursor:pointer;
+  background:linear-gradient(165deg,#1F1A11,#171309);border:1px solid #30291B;border-radius:2px;
+  box-shadow:inset 0 1px 0 var(--hi);padding:.5rem .65rem}
+.name-card:hover{border-color:var(--brass-2)}
+.name-card .i{color:var(--ink-3);font-size:.7rem;margin-inline-end:.35rem}
+.name-card .t{font-weight:500;color:var(--brass)}
+.name-card .m{display:block;color:var(--ink-2);font-size:.77rem;line-height:1.5}
+.name-card.is-jashn{border-color:var(--brass-2);background:linear-gradient(165deg,#2A2112,#1B160C)}
+
+/* جدول */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:30rem}
+th,td{text-align:start;padding:.42rem .6rem;white-space:nowrap;border-bottom:1px solid #2B2418}
+th{color:var(--brass);font-size:.73rem;font-weight:700;letter-spacing:.08em;border-bottom:1px solid var(--edge)}
+td.nm{font-weight:500}
+td.on{color:var(--patina)}
+tbody tr:hover{background:rgba(201,162,39,.055)}
+
+.notes{display:grid;gap:.6rem;max-width:66ch}
+.note{background:linear-gradient(165deg,#1F1A11,#171309);border:1px solid #30291B;border-radius:2px;
+  padding:.65rem .85rem;box-shadow:inset 0 1px 0 var(--hi)}
+.note b{color:var(--brass);font-weight:500}
+.note p{font-size:.86rem;color:var(--ink-2);margin-top:.1rem}
+
+@media (max-width:620px){
+  .beyt{flex-direction:column;gap:0;font-size:clamp(1.3rem,6.4vw,1.8rem);line-height:2.4}
+  .head{display:none}
+  .cal{grid-template-columns:1fr;gap:3px}
+  .cell{min-height:0;grid-template-columns:4rem auto 1fr auto;
+    grid-template-areas:"wd num nm greg" "fest fest fest fest";align-items:baseline}
+  .cell.blank{display:none}
+  .wd{display:block;grid-area:wd;font-size:.73rem;color:var(--ink-3)}
+  .num{font-size:1.15rem}
+  .greg{padding-top:0}
+}

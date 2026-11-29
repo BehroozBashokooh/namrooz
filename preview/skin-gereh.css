@@ -1,0 +1,199 @@
+/* طرح ۳ — کاشی و گره
+   دیوار کاشی‌کاری: میدان‌های لاجورد و فیروزه روی زمینهٔ گچ، نوار گره‌چینی
+   بالای هر قاب، سرِ بخش‌ها زیر طاق، و روزها مثل کاشی کنار هم. */
+
+:root{
+  --plaster:#F6F2E6; --plaster-2:#EDE7D6; --white:#FFFFFF;
+  --lapis:#12418C; --lapis-2:#0C2C62; --turq:#179AAA; --turq-2:#0F7382;
+  --gold:#D9A520; --clay:#B4522E;
+  --ink:#10233F; --ink-2:#3F5A82; --ink-3:#7A8CA6;
+  --display:"Markazi Text","SF Arabic",serif;
+  --ui:Vazirmatn,"SF Arabic",system-ui,sans-serif;
+  --nasta:Gulzar,"Noto Nastaliq Urdu",serif;
+  --plate:#0C2C62; --plate-2:#12418C; --plate-line:#2C5CA8;
+  --plate-ink:#F6F2E6; --plate-ink-2:#9FBBE4;
+  --gereh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Crect width='48' height='16' fill='%2312418C'/%3E%3Cg fill='none' stroke='%23D9A520' stroke-width='1.2'%3E%3Cpath d='M0 8 L8 0 L16 8 L8 16 Z M16 8 L24 0 L32 8 L24 16 Z M32 8 L40 0 L48 8 L40 16 Z'/%3E%3Cpath d='M8 0 L8 16 M24 0 L24 16 M40 0 L40 16' stroke='%23179AAA' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --plaster:#0A1628; --plaster-2:#0F1F38; --white:#132742;
+    --ink:#EAF0FA; --ink-2:#A8C0E0; --ink-3:#6E88AC;
+    --lapis:#2A62C4; --lapis-2:#17407F; --turq:#2BB6C6; --gold:#E8B938;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--plaster);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.65;
+  font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+h1,h2,h3{margin:0}
+p{margin:0}
+a{color:var(--turq-2)}
+.muted,.lede{color:var(--ink-2)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* سربرگ زیر طاق */
+.hero{text-align:center;padding:2.4rem 1.2rem 1.6rem;margin-top:1rem;
+  background:linear-gradient(175deg,var(--lapis) 0%,var(--lapis-2) 100%);
+  border-radius:50% 50% 8px 8px / 4.5rem 4.5rem 8px 8px;
+  box-shadow:0 10px 30px rgba(12,44,98,.28)}
+.hero::after{content:"";display:block;height:16px;margin:1.3rem -1.2rem -1.6rem;
+  background:var(--gereh) repeat-x;border-radius:0 0 8px 8px}
+.beyt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.4em;margin:0;
+  font-family:var(--nasta);font-size:clamp(1.4rem,4.2vw,2.6rem);line-height:2.6;color:#FBF7EA}
+.epi-key{font-weight:inherit;color:var(--gold)}
+.hero h1{font-family:var(--display);font-size:1.5rem;color:#C8DAF5;font-weight:500;margin-top:.8rem}
+.tagline{color:#A8C2E8;font-size:.88rem;max-width:54ch;margin:.3rem auto 0}
+
+/* نوار */
+.barwrap{position:sticky;top:0;z-index:20;background:var(--plaster);padding-block:.5rem;margin-block:1.2rem 0}
+.bar{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;padding:.5rem .65rem;
+  background:var(--white);border:2px solid var(--lapis);border-radius:10px}
+.grp{display:flex;align-items:center;gap:.2rem}
+button{font:inherit;color:var(--lapis);background:var(--plaster-2);border:1px solid transparent;
+  border-radius:7px;padding:.25rem .6rem;cursor:pointer}
+button:hover{background:var(--turq);color:#fff}
+.step{font-size:1.05rem;line-height:1.15}
+.lab{font-family:var(--display);font-size:1.5rem;line-height:1.15;color:var(--ink);padding-inline:.3rem;text-align:center}
+.lab.y{min-width:3.4rem}.lab.m{min-width:4.6rem}.lab.d{min-width:1.9rem}
+.spacer{flex:1 1 auto}
+.seg{display:flex;border-radius:7px;overflow:hidden;border:1px solid var(--lapis)}
+.seg button{border:0;border-radius:0;font-size:.82rem;background:none}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:#fff;font-weight:500}
+.menu{display:flex;gap:.3rem;overflow-x:auto;padding:.5rem 0 .15rem}
+.menu a{flex:0 0 auto;font-size:.8rem;color:var(--lapis);text-decoration:none;white-space:nowrap;
+  padding:.25rem .7rem;border-radius:7px;background:var(--plaster-2)}
+.menu a:hover{background:var(--turq);color:#fff}
+.menu a.on{background:var(--gold);color:var(--lapis-2);font-weight:500}
+
+/* بخش‌ها: سرِ هر بخش زیر طاق، محتوا در قاب */
+.sec{margin-top:2.4rem}
+.sec>h2{font-family:var(--display);font-size:1.7rem;color:#FBF7EA;text-align:center;
+  background:var(--lapis);padding:.55rem 1.2rem .45rem;
+  border-radius:50% 50% 0 0 / 2.2rem 2.2rem 0 0;margin-bottom:0}
+.sec>.lede{background:var(--white);border:2px solid var(--lapis);border-top:0;border-bottom:0;
+  padding:.8rem 1.1rem;font-size:.87rem;margin:0}
+.card,.scroll,.names,.notes{background:var(--white);border:2px solid var(--lapis);border-top:0;
+  border-radius:0 0 10px 10px;padding:1rem}
+.sec-anchor{margin-top:1.2rem}
+
+/* چرخ */
+.plate-wrap{position:relative;container-type:inline-size;max-width:700px;margin:0 auto;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle at 50% 50%, #164AA0, #0A2452 78%);
+  box-shadow:0 0 0 6px var(--gold), 0 0 0 10px var(--turq-2), 0 18px 44px rgba(12,44,98,.4)}
+#wheel{width:100%;height:auto;display:block;color:var(--gold)}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:41%;text-align:center;
+  color:var(--plate-ink);pointer-events:none}
+.hub-kicker{font-size:clamp(9px,1.9cqw,15px);color:var(--plate-ink-2)}
+.hub-name{font-family:var(--nasta);font-size:clamp(22px,6cqw,48px);line-height:2;color:var(--gold)}
+.hub-mean{font-size:clamp(9px,1.9cqw,15px);color:#CFE0F7}
+.hub-badges{display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;margin-top:.5em}
+.badge{font-size:clamp(8px,1.7cqw,13px);padding:.05em .5em;border-radius:4px;
+  background:rgba(255,255,255,.14);color:#E6EFFB}
+.badge.jashn{background:var(--gold);color:var(--lapis-2);font-weight:500}
+.badge.gahan{background:var(--turq);color:#06232A}
+.hub-foot,.hub-alt{font-size:clamp(8px,1.7cqw,13px);color:var(--plate-ink-2);margin-top:.35em}
+.hub-alt b{color:#fff;font-weight:500}
+.w-plate{fill:none}
+.w-disc{fill:rgba(255,255,255,.05)}
+.w-girih{color:var(--gold);opacity:.3}
+.w-season{opacity:.75}
+.w-season.s0{fill:#2E9E6B}.w-season.s1{fill:#E2B32A}.w-season.s2{fill:#C96A32}.w-season.s3{fill:#3E86C8}
+.w-season-label{font-family:var(--ui);font-size:13px;fill:#0A2452;font-weight:700}
+.w-gahan{fill:var(--turq);opacity:.95}
+.w-tick{stroke:#9FBBE4;stroke-width:1.1;opacity:.5}
+.w-tick.fifth{opacity:.85}
+.w-tick.jashn{stroke:var(--gold);stroke-width:3;opacity:1}
+.w-month{fill:rgba(255,255,255,.06);stroke:#3A6CB8;stroke-width:1.2}
+.w-month.alt{fill:rgba(23,154,170,.22)}
+.w-month.panje{fill:var(--gold);opacity:.75}
+.w-month-label{font-family:var(--display);font-size:24px;fill:#FBF7EA}
+.w-feast-dot{fill:var(--gold)}
+.w-feast-label{font-family:var(--ui);font-size:17px;fill:var(--gold);font-weight:500}
+.w-leader{stroke:var(--gold);stroke-width:1;opacity:.6}
+.w-hand{stroke:#FFF;stroke-width:2.4}
+.w-hand-dot{fill:#FFF;stroke:#0A2452;stroke-width:2}
+.w-hub-dot{fill:var(--gold)}
+.w-hover{fill:#FFF;opacity:.12}
+.w-sel{fill:var(--gold);opacity:.3}
+.w-hit{fill:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:center;margin-top:1rem;
+  color:var(--ink-2);font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.legend .k-jashn{background:#D9A520}.legend .k-gahan{background:#179AAA}
+.legend .k-month{background:#12418C}.legend .k-today{background:#12418C;height:10px;width:2px;border-radius:0}
+
+/* نمای ماه — دیوار کاشی */
+.month-head{margin-bottom:.8rem;text-align:center}
+.month-head .lab{font-size:1.7rem;color:var(--lapis)}
+.head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.head span{text-align:center;font-size:.73rem;color:var(--ink-2);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--lapis);padding:4px;border-radius:8px}
+.cell{min-width:0;min-height:5.2rem;text-align:start;cursor:pointer;color:var(--ink);
+  background:var(--white);border:0;border-radius:4px;padding:.4rem .5rem;
+  display:grid;gap:1px 6px;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"num . greg" "nm nm nm" "fest fest fest";align-content:start}
+.cell:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.cell.blank{background:rgba(255,255,255,.08);min-height:0}
+.cell.off{opacity:.6}
+.cell.now{outline:3px solid var(--gold);outline-offset:-3px}
+.cell[aria-pressed="true"]{background:var(--plaster-2)}
+.cell.jashn{background:var(--gold);color:#3A2A00}
+.cell.gahan{background:var(--turq);color:#042026}
+.wd{display:none}
+.abjad{display:none}
+.num{grid-area:num;font-family:var(--display);font-size:1.5rem;line-height:1.25}
+.greg{grid-area:greg;font-size:.64rem;opacity:.7;direction:ltr;unicode-bidi:isolate;padding-top:.4rem}
+.nm{grid-area:nm;font-size:.78rem;opacity:.85;overflow-wrap:anywhere}
+.nm b{font-weight:600;opacity:1}
+.fest{grid-area:fest;font-size:.68rem;margin-top:.15rem;font-weight:600}
+.fest:empty{display:none}
+
+/* نام‌ها — کاشی‌های کوچک */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:5px}
+.name-card{display:block;width:100%;text-align:start;font:inherit;cursor:pointer;
+  background:var(--plaster-2);color:var(--ink);border:0;border-radius:5px;padding:.5rem .7rem;
+  border-top:3px solid var(--turq)}
+.name-card:nth-child(3n){border-top-color:var(--lapis)}
+.name-card:hover{background:var(--white);outline:2px solid var(--gold);outline-offset:-2px}
+.name-card .i{color:var(--ink-3);font-size:.7rem;margin-inline-end:.35rem}
+.name-card .t{font-family:var(--display);font-size:1.25rem;font-weight:500}
+.name-card .m{display:block;color:var(--ink-2);font-size:.77rem;line-height:1.5}
+.name-card.is-jashn{border-top-color:var(--gold);background:#FBF2DA}
+
+/* جدول */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:30rem}
+th,td{text-align:start;padding:.45rem .7rem;white-space:nowrap}
+th{background:var(--lapis);color:#FBF7EA;font-size:.74rem;font-weight:500}
+th:first-child{border-radius:0 6px 0 0}
+th:last-child{border-radius:6px 0 0 0}
+td{border-bottom:1px solid var(--plaster-2)}
+td.nm{font-weight:600;color:var(--lapis)}
+td.on{color:var(--turq-2);font-weight:600}
+tbody tr:nth-child(even){background:var(--plaster)}
+tbody tr:hover{background:#FBF2DA}
+
+.notes{display:grid;gap:.6rem}
+.note{background:var(--plaster-2);border-radius:6px;padding:.7rem .9rem;border-inline-start:4px solid var(--turq)}
+.note b{color:var(--lapis);font-weight:600}
+.note p{font-size:.86rem;color:var(--ink-2);margin-top:.1rem}
+
+@media (max-width:620px){
+  .beyt{flex-direction:column;gap:0;font-size:clamp(1.25rem,6.2vw,1.8rem);line-height:2.4}
+  .hero{border-radius:50% 50% 8px 8px / 3rem 3rem 8px 8px;padding:1.8rem .9rem 1.2rem}
+  .head{display:none}
+  .cal{grid-template-columns:1fr;gap:3px}
+  .cell{min-height:0;grid-template-columns:4rem auto 1fr auto;
+    grid-template-areas:"wd num nm greg" "fest fest fest fest";align-items:baseline}
+  .cell.blank{display:none}
+  .wd{display:block;grid-area:wd;font-size:.73rem;opacity:.7}
+  .num{font-size:1.2rem}
+  .greg{padding-top:0}
+}
