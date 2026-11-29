@@ -150,14 +150,16 @@
     var h = '', i;
     for (i = 0; i < D.DAYS.length; i++) {
       var isJ = D.JASHN.some(function (Jn) { return Jn.d === i + 1 && D.MONTHS[Jn.m - 1] === D.DAYS[i].name; });
-      h += '<button class="name-card' + (isJ ? ' is-jashn' : '') + '" data-i="' + (i + 1) + '">' +
+      h += '<button class="name-card' + (isJ ? ' is-jashn' : '') + '" data-i="' + (i + 1) +
+           '" data-name="' + D.DAYS[i].name + '">' +
            '<span class="i">' + fa(i + 1) + '</span><span class="t">' + D.DAYS[i].name + '</span>' +
            '<span class="m">' + D.DAYS[i].mean + '</span></button>';
     }
     $('name-list').innerHTML = h;
     h = '';
     for (i = 0; i < D.GATHA.length; i++) {
-      h += '<button class="name-card" data-doy="' + (361 + i) + '"><span class="i">' + fa(361 + i) + '</span>' +
+      h += '<button class="name-card" data-doy="' + (361 + i) + '" data-name="' + D.GATHA[i].name +
+           '"><span class="i">' + fa(361 + i) + '</span>' +
            '<span class="t">' + D.GATHA[i].name + '</span><span class="m">' + D.GATHA[i].mean + '</span></button>';
     }
     h += '<div class="name-card"><span class="i">۳۶۶</span><span class="t">' + D.LEAPDAY.name +
@@ -275,15 +277,102 @@
            ' · ' + C.gregFa(g2) + '</dd></div>';
     }
     h += '</dl>';
-    h += '<button class="btn tiny" id="lk-show">روی چرخ نشان بده</button>';
+    h += '<div class="btn-row"><button class="btn tiny" id="lk-show">روی چرخ نشان بده</button>';
+    if (r.name && (global.Lore || {})[r.name]) {
+      h += '<button class="btn tiny ghost" id="lk-lore">دربارهٔ نام این روز</button>';
+    }
+    h += '</div>';
     h += '</div>';
     out.innerHTML = h;
+    var bl = $('lk-lore');
+    if (bl) bl.onclick = function () { openLore(r.name, r.dIdx || 0, 0); };
     var b = $('lk-show');
     if (b) b.onclick = function () {
       select(s.jy, s.jm, s.jd);
       var pw = document.querySelector('.plate-wrap');
       if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
+  }
+
+  /* ---------- ریشه‌شناسی و شعر ---------- */
+  function esc(x) {
+    return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function runSearch(term) {
+    var out = $('gj-out');
+    if (!out) return;
+    if (!term) { out.innerHTML = '<p class="mean">عبارتی بنویسید و بگردید.</p>'; return; }
+    out.innerHTML = '<p class="mean">در گنجور می‌گردیم…</p>';
+    global.Ganjoor.search(term, 6, function (err, rows) {
+      if (!$('gj-out')) return;
+      if (err) {
+        $('gj-out').innerHTML = '<p class="mean">گنجور پاسخ نداد. شاید اینترنت وصل نیست — دوباره بزنید.</p>';
+        return;
+      }
+      if (!rows.length) {
+        $('gj-out').innerHTML = '<p class="mean">برای «' + esc(term) + '» چیزی پیدا نشد. عبارت دیگری بنویسید.</p>';
+        return;
+      }
+      var h = '';
+      rows.forEach(function (r) {
+        var cap = (r.title && r.poet && r.title.indexOf(r.poet) === 0)
+          ? r.title : (r.poet + (r.title ? ' » ' + r.title : ''));
+        h += '<figure class="poem"><blockquote class="beyt-2">' +
+             '<span>' + esc(r.a) + '</span><span>' + esc(r.b) + '</span></blockquote>' +
+             '<figcaption><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+             esc(cap) + '</a></figcaption></figure>';
+      });
+      $('gj-out').innerHTML = h;
+    });
+  }
+  function nextDayWithName(idx) {
+    var L = J.yearLen(S.jy);
+    var start = (S.sel.jy === S.jy) ? J.doyOf(S.sel.jy, S.sel.jm, S.sel.jd) : 1;
+    for (var k = 1; k <= L; k++) {
+      var doy = ((start - 1 + k) % L) + 1;
+      var dt = J.fromDoy(S.jy, doy);
+      if (C.reading(S.jy, dt.jm, dt.jd, S.mode).dIdx === idx) return dt;
+    }
+    return null;
+  }
+  function openLore(name, idx, doy) {
+    var el = $('lore'), Lr = (global.Lore || {})[name];
+    if (!el || !Lr) return;
+    var h = '<div class="lore-head"><h3 class="lore-name">' + esc(name) + '</h3>';
+    if (Lr.av || Lr.pa) {
+      h += '<div class="lore-forms">' +
+        (Lr.av ? 'اوستایی <span class="ltr">' + esc(Lr.av) + '</span>' : '') +
+        (Lr.av && Lr.pa ? ' · ' : '') +
+        (Lr.pa ? 'پهلوی <span class="ltr">' + esc(Lr.pa) + '</span>' : '') + '</div>';
+    }
+    h += '<button class="btn tiny" id="lore-close">بستن</button></div>';
+    h += '<p class="lore-note">' + Lr.note + '</p>';
+    if (Lr.kin) h += '<p class="lore-kin"><span class="lf-label inline">بازمانده‌ها:</span> ' + Lr.kin + '</p>';
+    h += '<div class="btn-row"><button class="btn tiny" id="lore-wheel">روی چرخ نشان بده</button></div>';
+    h += '<div class="lore-poems"><div class="poems-head">' +
+         '<span class="lf-label inline">در گنجور بگرد:</span>' +
+         '<input id="gj-term" value="' + esc(Lr.q || '') + '" aria-label="عبارت جست‌وجو">' +
+         '<button class="btn tiny" id="gj-go">بگرد</button></div>' +
+         '<p class="mean gj-note">جست‌وجو واژه‌به‌واژه در گنجور است، پس گاهی واژه به معنای دیگری آمده — عبارت را عوض کنید و دوباره بگردید.</p>' +
+         '<div id="gj-out"></div></div>';
+    el.innerHTML = h;
+    el.hidden = false;
+    $('lore-close').onclick = function () { el.hidden = true; };
+    $('lore-wheel').onclick = function () {
+      var dt = doy ? J.fromDoy(S.jy, Math.min(doy, J.yearLen(S.jy))) : nextDayWithName(idx);
+      if (dt) select(S.jy, dt.jm, dt.jd);
+      var pw = document.querySelector('.plate-wrap');
+      if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    $('gj-go').onclick = function () { runSearch($('gj-term').value.trim()); };
+    $('gj-term').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runSearch($('gj-term').value.trim()); }
+    });
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (Lr.q) runSearch(Lr.q);
+    else $('gj-out').innerHTML = '<p class="mean">برای این نام عبارت آماده‌ای نگذاشته‌ایم؛ چیزی بنویسید و بگردید.</p>';
   }
 
   /* ---------- خروجی تقویم ---------- */
@@ -397,30 +486,10 @@
       if (b) select(S.jy, S.jm, +b.dataset.d);
     });
 
-    /* نام‌روزها: به نزدیک‌ترین روزِ پیشِ رو با همان نام برو */
+    /* نام‌روزها: پنل ریشه و شعر را باز کن */
     document.addEventListener('click', function (e) {
-      var card = e.target.closest('.name-card[data-i]');
-      if (card) {
-        var want = +card.dataset.i, L = J.yearLen(S.jy);
-        var start = J.doyOf(S.sel.jy === S.jy ? S.sel.jy : S.jy,
-                            S.sel.jy === S.jy ? S.sel.jm : 1, S.sel.jy === S.jy ? S.sel.jd : 1);
-        for (var k = 1; k <= L; k++) {
-          var doy = ((start - 1 + k) % L) + 1;
-          var dt = J.fromDoy(S.jy, doy);
-          if (C.reading(S.jy, dt.jm, dt.jd, S.mode).dIdx === want) { select(S.jy, dt.jm, dt.jd); break; }
-        }
-        var pw = document.querySelector('.plate-wrap');
-        if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      var gc = e.target.closest('.name-card[data-doy]');
-      if (gc) {
-        var d2 = J.fromDoy(S.jy, Math.min(+gc.dataset.doy, J.yearLen(S.jy)));
-        select(S.jy, d2.jm, d2.jd);
-        var pw2 = document.querySelector('.plate-wrap');
-        if (pw2) pw2.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
+      var card = e.target.closest('.name-card[data-name]');
+      if (card) { openLore(card.dataset.name, +card.dataset.i || 0, +card.dataset.doy || 0); return; }
       var tr = e.target.closest('#feast-table tr[data-m], #gahan-table tr[data-m]');
       if (tr) select(S.jy, +tr.dataset.m, +tr.dataset.d);
     });
