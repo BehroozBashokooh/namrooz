@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B1729">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@500;600&family=Vazirmatn:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
@@ -17,94 +17,160 @@
 <body>
 
 <div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <h1>نام‌روز</h1>
-      <p>سال ایرانی، روز به روز: هر روز نامی دارد، و آنجا که نام روز با نام ماه یکی شود، جشن است.</p>
-    </div>
-    <figure class="epigraph">
-      <blockquote class="beyt">
-        <span>سر سال نو <b class="epi-key" id="epi-jump" role="button" tabindex="0" title="اورمزدروز از فروردین‌ماه — برای دیدنش روی چرخ بزنید">هرمز فرودین</b></span>
-        <span>برآسوده از رنج روی زمین</span>
-      </blockquote>
-      <figcaption class="epi-src">
-        فردوسی، <a href="https://ganjoor.net/ferdousi/shahname/jamshid/sh1" rel="noopener">شاهنامه، پادشاهی جمشید</a>
-        — «هرمز» نام نخستین روز ماه است و «فرودین» نام ماه: همان قاعده‌ای که این صفحه نشان می‌دهد.
-      </figcaption>
-    </figure>
+
+  <header class="hero">
+    <p class="beyt">
+      <span>سر سال نو <b class="epi-key" id="epi-jump" role="button" tabindex="0" title="اورمزدروز از فروردین‌ماه — برای دیدنش روی چرخ بزنید">هرمز فرودین</b></span>
+      <span>برآسوده از رنج روی زمین</span>
+    </p>
+    <h1>نام‌روز</h1>
+    <p class="tagline">سال ایرانی، روز به روز: هر روز نامی دارد، و آنجا که نام روز با نام ماه یکی شود، جشن است.</p>
   </header>
 
-  <div class="bar">
-    <div class="grp">
-      <button class="step" id="year-prev" title="سال پیش" aria-label="سال پیش">‹</button>
-      <span class="lab" id="year-label">۱۴۰۵</span>
-      <button class="step" id="year-next" title="سال بعد" aria-label="سال بعد">›</button>
+  <div class="barwrap">
+    <div class="bar">
+      <div class="grp" title="سال">
+        <button class="step" id="year-prev" aria-label="سال پیش">‹</button>
+        <span class="lab y" id="year-label">۱۴۰۵</span>
+        <button class="step" id="year-next" aria-label="سال بعد">›</button>
+      </div>
+      <div class="grp" title="ماه">
+        <button class="step" id="month-prev" aria-label="ماه پیش">‹</button>
+        <span class="lab m" id="month-label">آذر</span>
+        <button class="step" id="month-next" aria-label="ماه بعد">›</button>
+      </div>
+      <div class="grp" title="روز">
+        <button class="step" id="day-prev" aria-label="روز پیش">‹</button>
+        <span class="lab d" id="day-label">۸</span>
+        <button class="step" id="day-next" aria-label="روز بعد">›</button>
+      </div>
+      <button id="today-btn">امروز</button>
+      <div class="spacer"></div>
+      <div class="seg" role="group" aria-label="گاه‌شماری">
+        <button id="mode-rasmi" aria-pressed="true">تقویم رسمی</button>
+        <button id="mode-fasli" aria-pressed="false">زرتشتی ۳۰+۵</button>
+      </div>
     </div>
-    <button id="today-btn">امروز</button>
-    <div class="spacer"></div>
-    <div class="seg" role="group" aria-label="گاه‌شماری">
-      <button id="mode-rasmi" aria-pressed="true">تقویم رسمی</button>
-      <button id="mode-fasli" aria-pressed="false">زرتشتی ۳۰+۵</button>
-    </div>
+    <nav class="menu" id="menu" aria-label="بخش‌های صفحه">
+      <a href="#sec-wheel">چرخ سال</a>
+      <a href="#sec-month">نمای ماه</a>
+      <a href="#sec-names">سی نام روز</a>
+      <a href="#sec-you">روز شما</a>
+      <a href="#sec-feasts">جشن‌ها</a>
+      <a href="#sec-gahan">گاهنبارها</a>
+      <a href="#sec-ics">افزودن به تقویم</a>
+      <a href="#sec-method">روش و منابع</a>
+    </nav>
   </div>
 
-  <section class="plate-wrap" aria-label="چرخ سال">
-    <svg id="wheel" viewBox="0 0 980 980" role="img" aria-label="چرخ سال: ماه‌ها، روزها و جشن‌ها"></svg>
-    <div class="hub" id="hub"></div>
+  <section id="sec-wheel" class="sec-anchor">
+    <div class="plate-wrap" aria-label="چرخ سال">
+      <svg id="wheel" viewBox="0 0 980 980" role="img" aria-label="چرخ سال: ماه‌ها، روزها و جشن‌ها"></svg>
+      <div class="hub" id="hub"></div>
+    </div>
+    <div class="legend">
+      <span><i class="k-month"></i> حلقهٔ بیرونی: ماه‌ها</span>
+      <span><i class="k-jashn"></i> خار زرین: جشن نام‌روز</span>
+      <span><i class="k-gahan"></i> نوار فیروزه‌ای: گاهنبار</span>
+      <span><i class="k-today"></i> عقربه: امروز</span>
+      <span>روی چرخ بگردید یا بزنید</span>
+    </div>
   </section>
 
-  <div class="legend">
-    <span><i class="k-month"></i> حلقهٔ بیرونی: ماه‌ها</span>
-    <span><i class="k-jashn"></i> خار زرین: جشن نام‌روز</span>
-    <span><i class="k-gahan"></i> نوار فیروزه‌ای: گاهنبار</span>
-    <span><i class="k-today"></i> عقربه: امروز</span>
-    <span>روی چرخ بگردید یا بزنید</span>
-  </div>
-
-  <section class="sec" id="month">
+  <section class="sec sec-anchor" id="sec-month">
     <h2>نمای ماه</h2>
-    <p class="lede">همان سال، این بار روز به روز. نام هر روز زیر شمارهٔ آن آمده است؛ روز ۳۱ در خوانش رسمی نام باستانی ندارد.</p>
+    <p class="lede">همان سال، این بار روز به روز. نام هر روز زیر شمارهٔ آن آمده است؛ روز ۳۱ در خوانش رسمی نام باستانی ندارد. ماه و روز را از نوار بالای صفحه جابه‌جا کنید.</p>
     <div class="card">
-      <div class="month-head">
-        <button class="step" id="month-prev" title="ماه پیش" aria-label="ماه پیش">‹</button>
-        <span class="lab" id="month-name"></span>
-        <button class="step" id="month-next" title="ماه بعد" aria-label="ماه بعد">›</button>
-      </div>
+      <div class="month-head"><span class="lab" id="month-name"></span></div>
       <div class="head"><span>شنبه</span><span>یک‌شنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنج‌شنبه</span><span>جمعه</span></div>
       <div class="cal" id="grid"></div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec-anchor" id="sec-names">
+    <h2>سی نام روز</h2>
+    <p class="lede">نام‌ها از امشاسپندان و ایزدان‌اند. دوازده‌تاشان با نام ماه‌ها مشترک است؛ همان‌ها جشن می‌سازند و با کنارهٔ زرد نشان داده شده‌اند. روی هر نام بزنید تا نخستین روزِ امسال با آن نام را ببینید.</p>
+    <div class="names" id="name-list"></div>
+    <h3 class="sub-h">پنجه</h3>
+    <p class="lede">در گاه‌شماری ۳۰+۵، پس از پایان اسفند پنج روز می‌ماند که نام پنج بخش گاتها را دارند.</p>
+    <div class="names" id="gatha-list"></div>
+  </section>
+
+  <section class="sec sec-anchor" id="sec-you">
+    <h2>روز شما</h2>
+    <p class="lede">تاریخی را بنویسید — روز تولدتان، یا هر روز دیگری — تا ببینید نامش چه بوده، چه جشنی بر آن افتاده، و امسال آن نام‌روز کی تکرار می‌شود.</p>
+    <div class="card">
+      <div class="lookup-forms">
+        <div class="lf">
+          <span class="lf-label">تاریخ خورشیدی</span>
+          <div class="lf-row">
+            <input id="lk-jy" type="number" min="1200" max="1500" step="1" inputmode="numeric" aria-label="سال خورشیدی">
+            <select id="lk-jm" aria-label="ماه"></select>
+            <select id="lk-jd" aria-label="روز"></select>
+          </div>
+        </div>
+        <div class="lf">
+          <span class="lf-label">یا تاریخ میلادی</span>
+          <div class="lf-row"><input id="lk-g" type="date" aria-label="تاریخ میلادی"></div>
+        </div>
+      </div>
+      <div class="lookup-out" id="lk-out"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-anchor" id="sec-feasts">
     <h2>جشن‌های نام‌روز</h2>
     <p class="lede">هر جشن در دو خوانش جای دیگری دارد. ستون پررنگ، خوانشی است که اکنون انتخاب کرده‌اید. روی هر سطر بزنید تا آن روز روی چرخ بنشیند.</p>
     <div class="scroll"><table id="feast-table"></table></div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec-anchor" id="sec-gahan">
     <h2>گاهنبارها</h2>
     <p class="lede">شش جشن پنج‌روزهٔ فصلی. جایشان را شمار روز از نوروز تعیین می‌کند، پس در هر دو خوانش بر یک تاریخ می‌افتند.</p>
     <div class="scroll"><table id="gahan-table"></table></div>
   </section>
 
-  <section class="sec">
-    <h2>سی نام روز</h2>
-    <p class="lede">نام‌ها از امشاسپندان و ایزدان‌اند. دوازده‌تاشان با نام ماه‌ها مشترک است؛ همان‌ها جشن می‌سازند و با کنارهٔ زرد نشان داده شده‌اند.</p>
-    <div class="names" id="name-list"></div>
+  <section class="sec sec-anchor" id="sec-ics">
+    <h2>افزودن به تقویم</h2>
+    <p class="lede">جشن‌ها را به تقویم گوشی یا رایانه‌تان بیاورید. تاریخ هر سال جداگانه حساب شده، پس هیچ سالی یک روز نمی‌لغزد.</p>
+    <div class="ics-grid">
+      <div class="card">
+        <h3>اشتراک — یک بار برای همیشه</h3>
+        <p class="mean">تقویمی که تا سال ۱۴۵۰ پر است. روی آیفون و مک با یک زدن اضافه می‌شود.</p>
+        <div class="btn-row">
+          <a class="btn" href="webcal://behroozbashokooh.github.io/namrooz/namrooz.ics">خوانش رسمی</a>
+          <a class="btn ghost" href="webcal://behroozbashokooh.github.io/namrooz/namrooz-zartoshti.ics">خوانش زرتشتی</a>
+        </div>
+        <p class="mean">در گوگل‌کلندر: «Other calendars» ← «From URL» و این نشانی را بگذارید:</p>
+        <code class="ltr copy-line" id="ics-url">https://behroozbashokooh.github.io/namrooz/namrooz.ics</code>
+        <button class="btn tiny" id="ics-copy">رونوشت نشانی</button>
+      </div>
+      <div class="card">
+        <h3>یا فایل دلخواه بسازید</h3>
+        <div class="ics-opts">
+          <label><input type="checkbox" id="ics-jashn" checked> جشن‌های نام‌روز</label>
+          <label><input type="checkbox" id="ics-gahan" checked> گاهنبارها</label>
+          <label><input type="checkbox" id="ics-civil" checked> نوروز، سیزده‌بدر، شب چله، چهارشنبه‌سوری</label>
+        </div>
+        <div class="lf-row">
+          <span class="lf-label inline">از سال</span>
+          <input id="ics-from" type="number" min="1200" max="1500" step="1" inputmode="numeric" aria-label="از سال">
+          <span class="lf-label inline">تا</span>
+          <input id="ics-to" type="number" min="1200" max="1500" step="1" inputmode="numeric" aria-label="تا سال">
+        </div>
+        <p class="mean" id="ics-mode-note"></p>
+        <button class="btn" id="ics-build">ساختن و دریافت فایل</button>
+        <p class="mean" id="ics-result"></p>
+      </div>
+    </div>
   </section>
 
-  <section class="sec">
-    <h2>پنجه</h2>
-    <p class="lede">در گاه‌شماری ۳۰+۵، پس از پایان اسفند پنج روز می‌ماند که نام پنج بخش گاتها را دارند.</p>
-    <div class="names" id="gatha-list"></div>
-  </section>
-
-  <section class="sec">
+  <section class="sec sec-anchor" id="sec-notes">
     <h2>دو خوانش، یک سال</h2>
     <div class="notes" id="notes"></div>
   </section>
 
-  <section class="sec" id="method">
+  <section class="sec sec-anchor" id="sec-method">
     <h2>روش و راستی‌آزمایی</h2>
     <p class="lede">هیچ تاریخی در این صفحه از پیش نوشته نشده؛ همه‌چیز همان‌جا در مرورگر شما حساب می‌شود. این بخش می‌گوید با چه قاعده‌ای، و بعد همان محاسبه را جلوی چشم شما می‌آزماید.</p>
 
@@ -177,6 +243,7 @@ n &gt; 360  →  پنجه (گاتها)</code>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/calendar.js"></script>
 <script src="assets/js/wheel.js"></script>
+<script src="assets/js/ics.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/verify.js"></script>
 </body>

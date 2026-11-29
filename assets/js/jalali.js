@@ -93,7 +93,7 @@
 
   global.Jalali = {
     isLeap: isLeap, monthLen: monthLen, yearLen: yearLen,
-    j2g: j2g, d2j: d2j, g2d: g2d, j2d: j2d,
+    j2g: j2g, d2j: d2j, g2d: g2d, j2d: j2d, d2g: d2g,
     doyOf: doyOf, fromDoy: fromDoy, weekday: weekday, today: today
   };
 }(window));

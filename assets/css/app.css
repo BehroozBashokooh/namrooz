@@ -51,20 +51,39 @@ a{color:var(--turq)}
 .muted{color:var(--ink-3)}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 
-/* ---------- سربرگ ---------- */
-.top{padding-block:1.5rem .8rem}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem}
-.brand p{color:var(--ink-3);font-size:.92rem}
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel-2) 92%,transparent);
-  backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;
-  padding:.5rem .6rem;margin-block:.9rem;display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:center}
+/* ---------- سربرگ: بیت، نام، نوار و منو ---------- */
+.hero{text-align:center;padding-block:2.4rem .4rem}
+.beyt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.4em;margin:0;
+  font-family:Gulzar,"Noto Nastaliq Urdu",var(--display),serif;
+  font-size:clamp(1.45rem,4.2vw,2.6rem);line-height:2.6;color:var(--ink)}
+.epi-key{font-weight:inherit;color:var(--saffron);cursor:pointer;transition:color .15s}
+.epi-key:hover{color:var(--turq)}
+.epi-key:focus-visible{outline:2px solid var(--turq);outline-offset:4px;border-radius:4px}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-top:.5rem}
+.tagline{color:var(--ink-3);font-size:.92rem;max-width:60ch;margin:.35rem auto 0}
+
+.barwrap{position:sticky;top:0;z-index:20;margin-block:1rem;padding-block:.45rem;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.bar{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
+  padding:.5rem .6rem;display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:center}
+.menu{display:flex;gap:.25rem;overflow-x:auto;margin-top:.4rem;padding-bottom:.15rem;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.menu a{flex:0 0 auto;font-size:.8rem;color:var(--ink-2);text-decoration:none;white-space:nowrap;
+  padding:.25rem .65rem;border-radius:999px;border:1px solid transparent}
+.menu a:hover{background:var(--panel-2);border-color:var(--line-soft)}
+.menu a.on{background:var(--turq);color:var(--bg);font-weight:500}
+.sec-anchor{scroll-margin-top:8.5rem}
+html{scroll-behavior:smooth}
 .grp{display:flex;align-items:center;gap:.3rem}
 button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);
   border-radius:9px;padding:.3rem .7rem;cursor:pointer}
 button:hover{border-color:var(--turq)}
 button:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
 .step{min-width:2.1rem;text-align:center;font-size:1.1rem;line-height:1.25}
-.lab{font-family:var(--display);font-size:1.5rem;min-width:4rem;text-align:center}
+.lab{font-family:var(--display);font-size:1.45rem;text-align:center;line-height:1.2}
+.lab.y{min-width:3.4rem}
+.lab.m{min-width:4.6rem}
+.lab.d{min-width:1.9rem}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{border:0;border-radius:0;font-size:.85rem;color:var(--ink-2);padding:.3rem .75rem}
 .seg button[aria-pressed="true"]{background:var(--turq);color:var(--bg);font-weight:500}
@@ -168,10 +187,14 @@ tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--panel-2)}
 
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem}
-.name-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;padding:.5rem .65rem;min-width:0}
+.name-card{display:block;width:100%;text-align:start;font:inherit;color:inherit;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;
+  padding:.5rem .65rem;min-width:0;cursor:pointer}
+button.name-card:hover{border-color:var(--turq)}
+div.name-card{cursor:default}
 .name-card .i{color:var(--ink-3);font-size:.72rem;margin-inline-end:.3rem}
 .name-card .t{font-weight:500}
-.name-card .m{color:var(--ink-2);font-size:.78rem}
+.name-card .m{display:block;color:var(--ink-2);font-size:.78rem;line-height:1.5}
 .name-card.is-jashn{border-color:var(--saffron)}
 .notes{display:grid;gap:.7rem;max-width:68ch}
 .note{background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;padding:.65rem .85rem}
@@ -225,14 +248,61 @@ footer{margin-top:3rem;padding-block:1.2rem 2.5rem;border-top:1px solid var(--li
 @media (max-width:860px){ .method-grid{grid-template-columns:1fr} }
 .w-leader{stroke:var(--gold);stroke-width:1;opacity:.45}
 
-/* ---------- بیت سرصفحه ---------- */
-.epigraph{margin:1.1rem 0 0;padding:.85rem 1.1rem;background:var(--panel);
-  border:1px solid var(--line-soft);border-inline-start:3px solid var(--saffron);border-radius:12px}
-.beyt{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.1rem 2.4rem;
-  font-family:var(--display);font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.45;color:var(--ink)}
-.epi-key{font-weight:inherit;color:var(--saffron);border-bottom:1px dotted var(--saffron);cursor:pointer}
-.epi-key:hover{color:var(--turq);border-bottom-color:var(--turq)}
-.epi-key:focus-visible{outline:2px solid var(--turq);outline-offset:3px;border-radius:3px}
-.epi-src{margin-top:.45rem;font-size:.8rem;color:var(--ink-3);line-height:1.6}
-.epi-src a{color:var(--ink-3)}
-@media (max-width:620px){ .beyt{grid-template-columns:1fr} .epigraph{padding:.7rem .85rem} }
+/* ---------- روز شما ---------- */
+.lookup-forms{display:grid;grid-template-columns:1fr auto;gap:.8rem 1.4rem;align-items:end;
+  padding-bottom:.9rem;border-bottom:1px solid var(--line-soft)}
+.lf-label{display:block;font-size:.78rem;color:var(--ink-3);margin-bottom:.25rem}
+.lf-label.inline{display:inline;margin:0}
+.lf-row{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:9px;padding:.32rem .55rem}
+input:focus-visible,select:focus-visible{outline:2px solid var(--turq);outline-offset:1px}
+#lk-jy,#ics-from,#ics-to{width:5.2rem}
+#lk-g{direction:ltr}
+.lookup-out{margin-top:.9rem}
+.lk-big{font-family:var(--display);font-size:2.4rem;line-height:1.1;color:var(--turq)}
+.lk-sub{font-size:.92rem;color:var(--ink-2);margin-bottom:.4rem}
+.lk-line{font-size:.88rem}
+.lk-line.muted{color:var(--ink-3)}
+.lk-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.1rem 1.2rem;margin:.8rem 0 .9rem}
+.lk-rows>div{display:grid;grid-template-columns:6.2rem 1fr;gap:.5rem;padding-block:.3rem;
+  border-top:1px solid var(--line-soft);font-size:.87rem}
+.lk-rows dt{color:var(--ink-3);font-size:.78rem}
+.lk-rows dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.chip{font-size:.78rem;border-radius:6px;padding:.1rem .45rem;background:var(--panel-2);border:1px solid var(--line)}
+.chip.jashn{background:var(--saffron);color:var(--panel);border-color:var(--saffron)}
+.chip.gahan{background:var(--gahan-bg);color:var(--turq);border-color:var(--gahan-bg)}
+.chip.civil{color:var(--lapis)}
+
+/* ---------- افزودن به تقویم ---------- */
+.ics-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.btn{display:inline-block;font:inherit;background:var(--turq);color:var(--bg);border:1px solid var(--turq);
+  border-radius:9px;padding:.35rem .9rem;cursor:pointer;text-decoration:none;font-weight:500}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--turq)}
+.btn.tiny{font-size:.82rem;padding:.25rem .7rem;font-weight:400}
+.btn-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.7rem}
+.ics-opts{display:grid;gap:.3rem;margin-block:.6rem .8rem;font-size:.87rem}
+.ics-opts label{display:flex;align-items:center;gap:.4rem;cursor:pointer}
+.ics-opts input{accent-color:var(--turq)}
+.copy-line{display:block;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:7px;
+  padding:.35rem .5rem;margin-block:.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.76rem;overflow-x:auto;white-space:nowrap}
+#ics-build{margin-top:.7rem}
+.sub-h{margin-top:2rem}
+
+@media (max-width:860px){
+  .ics-grid{grid-template-columns:1fr}
+  .lookup-forms{grid-template-columns:1fr}
+  .beyt{gap:0 1.4em;line-height:2.4}
+}
+@media (max-width:620px){
+  .beyt{font-size:clamp(1.3rem,6.4vw,1.8rem);flex-direction:column;gap:0;line-height:2.3}
+  .hero{padding-block:1.6rem .2rem}
+  .lk-big{font-size:1.9rem}
+  .lab{font-size:1.25rem}
+  .sec-anchor{scroll-margin-top:9.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+input[type="checkbox"]{padding:0;background:none;border:0;width:1rem;height:1rem}

@@ -1,4 +1,4 @@
-/* وصل‌کردن همه‌چیز: وضعیت، چرخ، نمای ماه و پنل روز */
+/* وصل‌کردن همه‌چیز: وضعیت، چرخ، نمای ماه، روز شما و خروجی تقویم */
 (function (global) {
   'use strict';
   var J = global.Jalali, D = global.Data, C = global.Cal, W = global.Wheel;
@@ -12,8 +12,9 @@
   var svg, hub, grid;
 
   /* ---------- وضعیت از نشانی ---------- */
+  var DATE_HASH = /^#(\d{3,4})-(\d{1,2})-(\d{1,2})(-z)?$/;
   function readHash() {
-    var m = /^#(\d{3,4})-(\d{1,2})-(\d{1,2})(-z)?$/.exec(location.hash || '');
+    var m = DATE_HASH.exec(location.hash || '');
     if (!m) return;
     var jy = +m[1], jm = +m[2], jd = +m[3];
     if (jy < MINY || jy > MAXY || jm < 1 || jm > 12) return;
@@ -26,13 +27,23 @@
     if (location.hash !== h) history.replaceState(null, '', h);
   }
 
-  function select(jy, jm, jd) {
+  function select(jy, jm, jd, keepScroll) {
+    if (jy < MINY || jy > MAXY) return;
+    var yearChanged = jy !== S.jy;
     S.sel = { jy: jy, jm: jm, jd: jd };
-    if (jy !== S.jy) { S.jy = jy; S.jm = jm; renderAll(); return; }
-    if (jm !== S.jm) { S.jm = jm; renderGrid(); }
-    renderHub(); renderGridSelection();
+    S.jy = jy; S.jm = jm;
+    if (yearChanged) { renderAll(); return; }
+    renderGrid(); renderHub(); renderBar();
     W.mark(svg, 'sel', J.doyOf(jy, jm, jd));
     writeHash();
+    if (!keepScroll) { /* جای صفحه دست‌نخورده می‌ماند */ }
+  }
+
+  /* ---------- نوار بالا ---------- */
+  function renderBar() {
+    $('year-label').textContent = fa(S.jy);
+    $('month-label').textContent = D.MONTHS[S.jm - 1];
+    $('day-label').textContent = fa(S.sel.jm === S.jm && S.sel.jy === S.jy ? S.sel.jd : 1);
   }
 
   /* ---------- مرکز چرخ ---------- */
@@ -101,7 +112,7 @@
     }
   }
 
-  /* ---------- جدول جشن‌ها ---------- */
+  /* ---------- جدول‌ها ---------- */
   function renderFeasts() {
     var jy = S.jy;
     var h = '<thead><tr><th>جشن</th><th>نام‌روز</th><th>تقویم رسمی</th><th>زرتشتی</th><th>میلادی</th><th>معنا</th></tr></thead><tbody>';
@@ -135,23 +146,22 @@
     $('gahan-table').innerHTML = h + '</tbody>';
   }
 
-  /* ---------- بخش‌های ثابت ---------- */
   function renderStatic() {
     var h = '', i;
     for (i = 0; i < D.DAYS.length; i++) {
       var isJ = D.JASHN.some(function (Jn) { return Jn.d === i + 1 && D.MONTHS[Jn.m - 1] === D.DAYS[i].name; });
-      h += '<div class="name-card' + (isJ ? ' is-jashn' : '') + '">' +
+      h += '<button class="name-card' + (isJ ? ' is-jashn' : '') + '" data-i="' + (i + 1) + '">' +
            '<span class="i">' + fa(i + 1) + '</span><span class="t">' + D.DAYS[i].name + '</span>' +
-           '<div class="m">' + D.DAYS[i].mean + '</div></div>';
+           '<span class="m">' + D.DAYS[i].mean + '</span></button>';
     }
     $('name-list').innerHTML = h;
     h = '';
     for (i = 0; i < D.GATHA.length; i++) {
-      h += '<div class="name-card"><span class="i">' + fa(361 + i) + '</span>' +
-           '<span class="t">' + D.GATHA[i].name + '</span><div class="m">' + D.GATHA[i].mean + '</div></div>';
+      h += '<button class="name-card" data-doy="' + (361 + i) + '"><span class="i">' + fa(361 + i) + '</span>' +
+           '<span class="t">' + D.GATHA[i].name + '</span><span class="m">' + D.GATHA[i].mean + '</span></button>';
     }
     h += '<div class="name-card"><span class="i">۳۶۶</span><span class="t">' + D.LEAPDAY.name +
-         '</span><div class="m">' + D.LEAPDAY.mean + '</div></div>';
+         '</span><span class="m">' + D.LEAPDAY.mean + '</span></div>';
     $('gatha-list').innerHTML = h;
     h = '';
     D.NOTES.forEach(function (N) { h += '<div class="note"><b>' + N[0] + '</b><p>' + N[1] + '</p></div>'; });
@@ -161,26 +171,28 @@
   function renderAll() {
     W.build(svg, S.jy, S.mode);
     W.mark(svg, 'sel', (S.sel.jy === S.jy) ? J.doyOf(S.sel.jy, S.sel.jm, S.sel.jd) : 0);
-    $('year-label').textContent = fa(S.jy);
-    renderHub(); renderGrid(); renderFeasts(); renderGahan(); writeHash();
+    renderBar(); renderHub(); renderGrid(); renderFeasts(); renderGahan();
+    renderLookup(); writeHash();
   }
 
-  /* ---------- رویدادها ---------- */
+  /* ---------- گام‌ها ---------- */
   function stepYear(k) {
     var y = S.jy + k;
     if (y < MINY || y > MAXY) return;
-    S.jy = y;
-    if (S.sel.jd > J.monthLen(y, S.sel.jm)) S.sel.jd = J.monthLen(y, S.sel.jm);
-    S.sel.jy = y;
-    renderAll();
+    var jd = Math.min(S.sel.jd, J.monthLen(y, S.sel.jm));
+    select(y, S.sel.jm, jd);
   }
   function stepMonth(k) {
     var m = S.jm + k, y = S.jy;
     if (m > 12) { m = 1; y++; }
     if (m < 1) { m = 12; y--; }
     if (y < MINY || y > MAXY) return;
-    S.jm = m;
-    if (y !== S.jy) { S.jy = y; renderAll(); } else { renderGrid(); }
+    select(y, m, Math.min(S.sel.jd, J.monthLen(y, m)));
+  }
+  function stepDay(k) {
+    var base = (S.sel.jy === S.jy && S.sel.jm === S.jm) ? S.sel : { jy: S.jy, jm: S.jm, jd: 1 };
+    var d = J.d2j(J.j2d(base.jy, base.jm, base.jd) + k);
+    select(d.jy, d.jm, d.jd);
   }
   function setMode(m) {
     S.mode = m;
@@ -188,8 +200,164 @@
     $('mode-fasli').setAttribute('aria-pressed', m === 'fasli');
     try { localStorage.setItem('namrooz-mode', m); } catch (e) {}
     renderAll();
+    syncIcsMode();
   }
 
+  /* ---------- روز شما ---------- */
+  function fillSelect(el, items, val) {
+    var h = '';
+    for (var i = 0; i < items.length; i++) {
+      h += '<option value="' + items[i].v + '"' + (items[i].v === val ? ' selected' : '') + '>' + items[i].t + '</option>';
+    }
+    el.innerHTML = h;
+  }
+  function lkState() {
+    return { jy: +$('lk-jy').value, jm: +$('lk-jm').value, jd: +$('lk-jd').value };
+  }
+  function lkSetDays(jy, jm, keep) {
+    var L = J.monthLen(jy, jm), items = [];
+    for (var d = 1; d <= L; d++) items.push({ v: d, t: fa(d) });
+    fillSelect($('lk-jd'), items, Math.min(keep || 1, L));
+  }
+  function lkSet(jy, jm, jd) {
+    $('lk-jy').value = jy;
+    fillSelect($('lk-jm'), D.MONTHS.map(function (m, i) { return { v: i + 1, t: m }; }), jm);
+    lkSetDays(jy, jm, jd);
+    var g = J.j2g(jy, jm, jd);
+    $('lk-g').value = g.gy + '-' + (g.gm < 10 ? '0' : '') + g.gm + '-' + (g.gd < 10 ? '0' : '') + g.gd;
+    renderLookup();
+  }
+  function renderLookup() {
+    var out = $('lk-out');
+    if (!out) return;
+    var s = lkState();
+    if (!s.jy || s.jy < MINY || s.jy > MAXY || !s.jm || !s.jd) {
+      out.innerHTML = '<p class="mean">تاریخی میان ۱۲۰۰ تا ۱۵۰۰ خورشیدی بنویسید.</p>';
+      return;
+    }
+    if (s.jd > J.monthLen(s.jy, s.jm)) s.jd = J.monthLen(s.jy, s.jm);
+    var ra = C.reading(s.jy, s.jm, s.jd, 'rasmi');
+    var rf = C.reading(s.jy, s.jm, s.jd, 'fasli');
+    var r = S.mode === 'rasmi' ? ra : rf;
+    var f = C.festivals(s.jy, s.jm, s.jd, S.mode);
+    var g = J.j2g(s.jy, s.jm, s.jd);
+    var diff = J.j2d(today.jy, today.jm, today.jd) - J.j2d(s.jy, s.jm, s.jd);
+
+    var h = '<div class="lk-card">';
+    h += '<div class="lk-big">' + (r.name || '—') + '</div>';
+    h += '<div class="lk-sub">' + (r.name ? r.name + '‌روز از ' + (r.mIdx ? D.MONTHS[r.mIdx - 1] + 'ماه' : 'پنجه') : 'روز سی‌ویکم، بی‌نام در گاه‌شماری کهن') + '</div>';
+    h += '<div class="lk-line">' + D.WEEK[J.weekday(s.jy, s.jm, s.jd)] + ' · ' + fa(s.jd) + ' ' +
+         D.MONTHS[s.jm - 1] + ' ' + fa(s.jy) + ' · ' + C.gregFa(g) + '</div>';
+    h += '<div class="lk-line muted">' + r.mean + '</div>';
+    if (f.length) {
+      h += '<div class="chips">';
+      f.forEach(function (x) { h += '<span class="chip ' + x.k + '">' + x.n + '</span>'; });
+      h += '</div>';
+    }
+    h += '<dl class="lk-rows">';
+    h += '<div><dt>خوانش رسمی</dt><dd>' + (ra.name || '—') + '</dd></div>';
+    h += '<div><dt>خوانش زرتشتی</dt><dd>' + rf.name + (rf.mIdx ? ' از ' + D.MONTHS[rf.mIdx - 1] : ' (پنجه)') + '</dd></div>';
+    h += '<div><dt>روز سال</dt><dd>' + fa(J.doyOf(s.jy, s.jm, s.jd)) + ' از ' + fa(J.yearLen(s.jy)) + '</dd></div>';
+    if (diff > 0) h += '<div><dt>از آن روز</dt><dd>' + fa(diff) + ' روز گذشته</dd></div>';
+    else if (diff < 0) h += '<div><dt>تا آن روز</dt><dd>' + fa(-diff) + ' روز مانده</dd></div>';
+    else h += '<div><dt>امروز</dt><dd>همین امروز است</dd></div>';
+
+    /* همان نام‌روز در سال جاری */
+    if (s.jy !== today.jy) {
+      var same = { jm: s.jm, jd: Math.min(s.jd, J.monthLen(today.jy, s.jm)) };
+      if (S.mode === 'fasli') {
+        var dd = J.fromDoy(today.jy, Math.min(J.doyOf(s.jy, s.jm, s.jd), J.yearLen(today.jy)));
+        same = dd;
+      }
+      var g2 = J.j2g(today.jy, same.jm, same.jd);
+      h += '<div><dt>امسال</dt><dd>' + fa(same.jd) + ' ' + D.MONTHS[same.jm - 1] + ' ' + fa(today.jy) +
+           ' · ' + C.gregFa(g2) + '</dd></div>';
+    }
+    h += '</dl>';
+    h += '<button class="btn tiny" id="lk-show">روی چرخ نشان بده</button>';
+    h += '</div>';
+    out.innerHTML = h;
+    var b = $('lk-show');
+    if (b) b.onclick = function () {
+      select(s.jy, s.jm, s.jd);
+      var pw = document.querySelector('.plate-wrap');
+      if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+  }
+
+  /* ---------- خروجی تقویم ---------- */
+  function syncIcsMode() {
+    var n = $('ics-mode-note');
+    if (n) n.textContent = 'بر پایهٔ خوانشِ فعال: ' + (S.mode === 'rasmi' ? 'تقویم رسمی' : 'گاه‌شماری زرتشتی') +
+      '. برای تغییر، کلید بالای صفحه را بزنید.';
+    var u = $('ics-url');
+    if (u) u.textContent = 'https://behroozbashokooh.github.io/namrooz/' +
+      (S.mode === 'rasmi' ? 'namrooz.ics' : 'namrooz-zartoshti.ics');
+  }
+  function initIcs() {
+    if (!$('ics-build')) return;
+    $('ics-from').value = today.jy;
+    $('ics-to').value = Math.min(MAXY, today.jy + 10);
+    syncIcsMode();
+    $('ics-build').onclick = function () {
+      var from = Math.max(MINY, Math.min(MAXY, +$('ics-from').value || today.jy));
+      var to = Math.max(from, Math.min(MAXY, +$('ics-to').value || from));
+      if (to - from > 100) to = from + 100;
+      var text = global.Ics.build({
+        from: from, to: to, mode: S.mode,
+        jashn: $('ics-jashn').checked,
+        gahanbar: $('ics-gahan').checked,
+        civil: $('ics-civil').checked
+      });
+      var n = (text.match(/BEGIN:VEVENT/g) || []).length;
+      try {
+        var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'namrooz-' + from + '-' + to + '.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        $('ics-result').textContent = 'فایل ساخته شد: ' + fa(n) + ' رویداد، از ' + fa(from) + ' تا ' + fa(to) + '.';
+      } catch (e) {
+        $('ics-result').textContent = 'مرورگر اجازهٔ دریافت فایل نداد. از راه اشتراک استفاده کنید.';
+      }
+    };
+    $('ics-copy').onclick = function () {
+      var t = $('ics-url').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () {
+          $('ics-copy').textContent = 'رونوشت شد ✓';
+          setTimeout(function () { $('ics-copy').textContent = 'رونوشت نشانی'; }, 2000);
+        }, function () { selectText($('ics-url')); });
+      } else selectText($('ics-url'));
+    };
+  }
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  /* ---------- منو ---------- */
+  function initMenu() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#menu a'));
+    if (!('IntersectionObserver' in window)) return;
+    var seen = {};
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : null; });
+      var best = null;
+      links.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        if (seen[id] != null && (best === null || seen[id] < seen[best])) best = id;
+      });
+      links.forEach(function (a) {
+        a.classList.toggle('on', best !== null && a.getAttribute('href') === '#' + best);
+      });
+    }, { rootMargin: '-120px 0px -55% 0px' });
+    document.querySelectorAll('.sec-anchor').forEach(function (s) { obs.observe(s); });
+  }
+
+  /* ---------- راه‌اندازی ---------- */
   function init() {
     svg = $('wheel'); hub = $('hub'); grid = $('grid');
     try {
@@ -204,10 +372,9 @@
     $('year-next').onclick = function () { stepYear(1); };
     $('month-prev').onclick = function () { stepMonth(-1); };
     $('month-next').onclick = function () { stepMonth(1); };
-    $('today-btn').onclick = function () {
-      S.jy = today.jy; S.jm = today.jm; S.sel = { jy: today.jy, jm: today.jm, jd: today.jd };
-      renderAll();
-    };
+    $('day-prev').onclick = function () { stepDay(-1); };
+    $('day-next').onclick = function () { stepDay(1); };
+    $('today-btn').onclick = function () { select(today.jy, today.jm, today.jd); };
     $('mode-rasmi').onclick = function () { setMode('rasmi'); };
     $('mode-fasli').onclick = function () { setMode('fasli'); };
 
@@ -228,15 +395,45 @@
       var b = e.target.closest('.cell[data-d]');
       if (b) select(S.jy, S.jm, +b.dataset.d);
     });
+
+    /* نام‌روزها: به نزدیک‌ترین روزِ پیشِ رو با همان نام برو */
     document.addEventListener('click', function (e) {
+      var card = e.target.closest('.name-card[data-i]');
+      if (card) {
+        var want = +card.dataset.i, L = J.yearLen(S.jy);
+        var start = J.doyOf(S.sel.jy === S.jy ? S.sel.jy : S.jy,
+                            S.sel.jy === S.jy ? S.sel.jm : 1, S.sel.jy === S.jy ? S.sel.jd : 1);
+        for (var k = 1; k <= L; k++) {
+          var doy = ((start - 1 + k) % L) + 1;
+          var dt = J.fromDoy(S.jy, doy);
+          if (C.reading(S.jy, dt.jm, dt.jd, S.mode).dIdx === want) { select(S.jy, dt.jm, dt.jd); break; }
+        }
+        var pw = document.querySelector('.plate-wrap');
+        if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      var gc = e.target.closest('.name-card[data-doy]');
+      if (gc) {
+        var d2 = J.fromDoy(S.jy, Math.min(+gc.dataset.doy, J.yearLen(S.jy)));
+        select(S.jy, d2.jm, d2.jd);
+        var pw2 = document.querySelector('.plate-wrap');
+        if (pw2) pw2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       var tr = e.target.closest('#feast-table tr[data-m], #gahan-table tr[data-m]');
       if (tr) select(S.jy, +tr.dataset.m, +tr.dataset.d);
     });
+
     document.addEventListener('keydown', function (e) {
-      if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowRight') { stepMonth(-1); }
-      else if (e.key === 'ArrowLeft') { stepMonth(1); }
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') stepDay(-1);
+      else if (e.key === 'ArrowLeft') stepDay(1);
+      else if (e.key === 'PageUp') stepMonth(-1);
+      else if (e.key === 'PageDown') stepMonth(1);
+      else return;
+      e.preventDefault();
     });
+
     var epi = $('epi-jump');
     if (epi) {
       var jump = function () {
@@ -250,10 +447,40 @@
       });
     }
 
-    window.addEventListener('hashchange', function () { readHash(); renderAll(); });
+    /* روز شما */
+    $('lk-jy').addEventListener('input', function () {
+      var s = lkState();
+      if (s.jy >= MINY && s.jy <= MAXY) { lkSetDays(s.jy, s.jm, s.jd); syncGreg(); }
+      renderLookup();
+    });
+    $('lk-jm').addEventListener('change', function () {
+      var s = lkState(); lkSetDays(s.jy, s.jm, s.jd); syncGreg(); renderLookup();
+    });
+    $('lk-jd').addEventListener('change', function () { syncGreg(); renderLookup(); });
+    $('lk-g').addEventListener('change', function () {
+      var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('lk-g').value);
+      if (!v) return;
+      var d = J.d2j(J.g2d(+v[1], +v[2], +v[3]));
+      if (d.jy < MINY || d.jy > MAXY) { renderLookup(); return; }
+      lkSet(d.jy, d.jm, d.jd);
+    });
+    function syncGreg() {
+      var s = lkState();
+      if (!s.jy || s.jy < MINY || s.jy > MAXY) return;
+      var g = J.j2g(s.jy, s.jm, Math.min(s.jd, J.monthLen(s.jy, s.jm)));
+      $('lk-g').value = g.gy + '-' + (g.gm < 10 ? '0' : '') + g.gm + '-' + (g.gd < 10 ? '0' : '') + g.gd;
+    }
+
+    window.addEventListener('hashchange', function () {
+      if (!DATE_HASH.test(location.hash)) return;
+      readHash(); renderAll();
+    });
 
     renderStatic();
+    lkSet(today.jy, today.jm, today.jd);
+    initIcs();
     renderAll();
+    initMenu();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
