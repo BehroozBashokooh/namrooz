@@ -1,0 +1,54 @@
+<!doctype html><html lang="fa" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@500;600&family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="s.css">
+<style>
+.body{padding:34px 50px 10px;justify-content:flex-start}
+h2{font-size:62px;margin-bottom:6px}
+.lead{font-size:27px;max-width:40ch;margin-bottom:10px;line-height:1.8}
+.plate-wrap{width:880px;height:880px;max-width:880px;flex:0 0 auto;margin:10px auto 0;
+  box-shadow:0 0 0 1px var(--rule),0 14px 40px rgba(60,45,20,.16)}
+#wheel{width:880px;height:880px}
+.hub{width:41%}
+.hub-kicker{font-size:17px}
+.hub-name{font-size:76px;line-height:1.75}
+.hub-mean{font-size:17px}
+.badge{font-size:16px}
+.hub-foot,.hub-alt{font-size:15px}
+.w-month-label{font-size:25px}
+.w-feast-label{font-size:18px}
+.w-season-label{font-size:14px}
+.w-hand,.w-hand-dot{display:none}
+.w-sel{fill:var(--gold);opacity:.3}
+</style></head><body>
+<div class="band"></div>
+<div class="body">
+  <h2>همهٔ سال، در یک نگاه</h2>
+  <p class="lead">حلقهٔ بیرونی ماه‌هاست، حلقهٔ درونی ۳۶۵ روز. جشن‌ها فهرست نشده‌اند — آنجایند که دو حلقه بر هم می‌افتند.</p>
+  <div class="plate-wrap">
+    <svg id="wheel" viewBox="0 0 980 980"></svg>
+    <div class="hub" id="hub"></div>
+  </div>
+</div>
+<div class="foot"><span>خار زرین: جشن · نوار فیروزه‌ای: گاهنبار</span><span class="url">behroozbashokooh.github.io/namrooz</span></div>
+<div class="band"></div>
+<script src="../assets/js/jalali.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/calendar.js"></script>
+<script src="../assets/js/wheel.js"></script>
+<script>
+(function(){
+  var J=window.Jalali,D=window.Data,C=window.Cal,W=window.Wheel,fa=C.fa;
+  var jy=1405,jm=7,jd=16,svg=document.getElementById('wheel');
+  W.build(svg,jy,'rasmi');
+  W.mark(svg,'sel',J.doyOf(jy,jm,jd));
+  var r=C.reading(jy,jm,jd,'rasmi'),f=C.festivals(jy,jm,jd,'rasmi'),g=J.j2g(jy,jm,jd);
+  var h='<div class="hub-kicker">'+D.WEEK[J.weekday(jy,jm,jd)]+'، '+fa(jd)+' '+D.MONTHS[jm-1]+' '+fa(jy)+'</div>'+
+        '<div class="hub-name">'+r.name+'</div><div class="hub-mean">'+r.mean+'</div>';
+  h+='<div class="hub-badges">';
+  f.forEach(function(x){h+='<span class="badge '+x.k+'">'+x.n+'</span>';});
+  h+='</div><div class="hub-foot">'+C.gregFa(g)+' — روز '+fa(J.doyOf(jy,jm,jd))+' سال</div>';
+  document.getElementById('hub').innerHTML=h;
+}());
+</script>
+</body></html>

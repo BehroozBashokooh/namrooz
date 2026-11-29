@@ -1,0 +1,38 @@
+<!doctype html><html lang="fa" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@500;600&family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="s.css">
+<style>
+.body{justify-content:flex-start;padding-top:46px}
+h2{font-size:62px;margin-bottom:8px}
+.lead{font-size:27px;margin-bottom:26px;max-width:40ch;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 34px}
+.grid>div{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule-soft);padding:6px 0}
+.grid .i{font-size:19px;color:var(--ink-3);min-width:26px}
+.grid .t{font-family:var(--display);font-size:35px;line-height:1.75}
+.grid .j .t{color:var(--gold)}
+.tail{margin-top:26px;text-align:center;font-size:26px;color:var(--ink-2);line-height:1.8}
+.tail b{color:var(--ink);font-weight:500}
+</style></head><body>
+<div class="band"></div>
+<div class="body">
+  <h2>سی نام، از اورمزد تا انارام</h2>
+  <p class="lead">نام‌ها از امشاسپندان و ایزدان‌اند. روی هر کدام که بزنید، ریشهٔ اوستایی و پهلوی‌اش را می‌بینید.</p>
+  <div class="grid" id="g"></div>
+  <p class="tail">دوازده‌تاشان نام ماه‌ها هم هست —<br><b>همان‌ها جشن می‌سازند.</b></p>
+</div>
+<div class="foot"><span>زرد: نام‌هایی که جشن می‌سازند</span><span class="url">behroozbashokooh.github.io/namrooz</span></div>
+<div class="band"></div>
+<script src="../assets/js/jalali.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/calendar.js"></script>
+<script>
+(function(){
+  var D=window.Data,fa=window.Cal.fa,h='';
+  D.DAYS.forEach(function(d,i){
+    var isJ=D.JASHN.some(function(J){return J.d===i+1 && D.MONTHS[J.m-1]===d.name;});
+    h+='<div class="'+(isJ?'j':'')+'"><span class="i">'+fa(i+1)+'</span><span class="t">'+d.name+'</span></div>';
+  });
+  document.getElementById('g').innerHTML=h;
+}());
+</script>
+</body></html>

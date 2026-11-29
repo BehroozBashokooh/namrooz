@@ -1,0 +1,31 @@
+/* اسلایدهای اینستاگرام — ۱۰۸۰×۱۳۵۰، با همان زبان بصری سایت */
+:root{
+  --paper:#F4EEE0; --paper-2:#EDE5D3; --rule:#CBBB9E; --rule-soft:#DFD3BB;
+  --ink:#2A2016; --ink-2:#6A5B45; --ink-3:#9A8A6E;
+  --lapis:#1C3768; --gold:#9A7220; --teal:#2E7D74;
+  --display:Gulzar,"Noto Nastaliq Urdu",serif;
+  --ui:Vazirmatn,system-ui,sans-serif;
+  --mark:"Markazi Text",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);direction:rtl;
+  background-image:
+    repeating-linear-gradient(94deg, rgba(120,95,55,.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(4deg, rgba(120,95,55,.024) 0 1px, transparent 1px 6px);
+  display:flex;flex-direction:column}
+.band{height:26px;flex:0 0 auto;
+  background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='26'%3E%3Crect width='66' height='26' fill='%231C3768'/%3E%3Cg stroke='%23C79A3A' stroke-width='1.7' fill='none'%3E%3Cpath d='M0 13 L13 0 L26 13 L13 26 Z'/%3E%3Cpath d='M26 13 L39 0 L52 13 L39 26 Z'/%3E%3Cpath d='M52 13 L65 0 M52 13 L65 26 M0 13 L-13 0 M0 13 L-13 26'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+  padding:60px 84px;gap:0}
+.kicker{font-size:26px;letter-spacing:.34em;color:var(--ink-3);text-align:center}
+.nasta{font-family:var(--display);color:var(--ink);text-align:center}
+h1{font-family:var(--display);font-size:118px;line-height:2;text-align:center;font-weight:400}
+h2{font-family:var(--display);font-size:72px;line-height:2;font-weight:400;text-align:center}
+.lead{font-size:31px;line-height:1.95;color:var(--ink-2);text-align:center;max-width:30ch;margin-inline:auto}
+.gold{color:var(--gold)}
+.lapis{color:var(--lapis)}
+.foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:0 84px 52px;font-size:25px;color:var(--ink-3)}
+.foot .url{direction:ltr;font-size:26px;color:var(--lapis);letter-spacing:.01em}
+.rule{height:1px;background:var(--rule);margin:40px 0}

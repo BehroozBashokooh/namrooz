@@ -58,7 +58,7 @@
     var other = S.mode === 'rasmi' ? rf : ra;
     var otherLabel = S.mode === 'rasmi' ? 'زرتشتی' : 'رسمی';
 
-    var h = '<div class="hub-kicker">' + D.WEEK[J.weekday(s.jy, s.jm, s.jd)] + ' · ' +
+    var h = '<div class="hub-kicker">' + D.WEEK[J.weekday(s.jy, s.jm, s.jd)] + '، ' +
             fa(s.jd) + ' ' + D.MONTHS[s.jm - 1] + ' ' + fa(s.jy) + '</div>' +
             '<div class="hub-name">' + (r.name || '—') + '</div>' +
             '<div class="hub-mean">' + r.mean + '</div>';
@@ -69,7 +69,7 @@
       });
       h += '</div>';
     }
-    h += '<div class="hub-foot">' + C.gregFa(g) + ' · روز ' + fa(doy) + ' سال</div>' +
+    h += '<div class="hub-foot">' + C.gregFa(g) + ' — روز ' + fa(doy) + ' سال</div>' +
          '<div class="hub-alt">خوانش ' + otherLabel + ': <b>' + (other.name || '—') + '</b>' +
          (other.mIdx ? ' از ' + D.MONTHS[other.mIdx - 1] : '') + '</div>';
     hub.innerHTML = h;
@@ -248,8 +248,8 @@
     var h = '<div class="lk-card">';
     h += '<div class="lk-big">' + (r.name || '—') + '</div>';
     h += '<div class="lk-sub">' + (r.name ? r.name + '‌روز از ' + (r.mIdx ? D.MONTHS[r.mIdx - 1] + 'ماه' : 'پنجه') : 'روز سی‌ویکم، بی‌نام در گاه‌شماری کهن') + '</div>';
-    h += '<div class="lk-line">' + D.WEEK[J.weekday(s.jy, s.jm, s.jd)] + ' · ' + fa(s.jd) + ' ' +
-         D.MONTHS[s.jm - 1] + ' ' + fa(s.jy) + ' · ' + C.gregFa(g) + '</div>';
+    h += '<div class="lk-line">' + D.WEEK[J.weekday(s.jy, s.jm, s.jd)] + '، ' + fa(s.jd) + ' ' +
+         D.MONTHS[s.jm - 1] + ' ' + fa(s.jy) + ' — ' + C.gregFa(g) + '</div>';
     h += '<div class="lk-line muted">' + r.mean + '</div>';
     if (f.length) {
       h += '<div class="chips">';
