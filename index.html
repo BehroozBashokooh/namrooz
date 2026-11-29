@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نام‌روز — گاه‌شمار ایرانی</title>
+<meta name="description" content="تقویم ایرانی با نام باستانی هر روز، جشن‌های نام‌روز و گاهنبارها، در دو خوانش رسمی و زرتشتی.">
+<meta name="theme-color" content="#0B1729">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>نام‌روز</h1>
+      <p>سال ایرانی، روز به روز: هر روز نامی دارد، و آنجا که نام روز با نام ماه یکی شود، جشن است.</p>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="grp">
+      <button class="step" id="year-prev" title="سال پیش" aria-label="سال پیش">‹</button>
+      <span class="lab" id="year-label">۱۴۰۵</span>
+      <button class="step" id="year-next" title="سال بعد" aria-label="سال بعد">›</button>
+    </div>
+    <button id="today-btn">امروز</button>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="گاه‌شماری">
+      <button id="mode-rasmi" aria-pressed="true">تقویم رسمی</button>
+      <button id="mode-fasli" aria-pressed="false">زرتشتی ۳۰+۵</button>
+    </div>
+  </div>
+
+  <section class="plate-wrap" aria-label="چرخ سال">
+    <svg id="wheel" viewBox="0 0 980 980" role="img" aria-label="چرخ سال: ماه‌ها، روزها و جشن‌ها"></svg>
+    <div class="hub" id="hub"></div>
+  </section>
+
+  <div class="legend">
+    <span><i class="k-month"></i> حلقهٔ بیرونی: ماه‌ها</span>
+    <span><i class="k-jashn"></i> خار زرین: جشن نام‌روز</span>
+    <span><i class="k-gahan"></i> نوار فیروزه‌ای: گاهنبار</span>
+    <span><i class="k-today"></i> عقربه: امروز</span>
+    <span>روی چرخ بگردید یا بزنید</span>
+  </div>
+
+  <section class="sec" id="month">
+    <h2>نمای ماه</h2>
+    <p class="lede">همان سال، این بار روز به روز. نام هر روز زیر شمارهٔ آن آمده است؛ روز ۳۱ در خوانش رسمی نام باستانی ندارد.</p>
+    <div class="card">
+      <div class="month-head">
+        <button class="step" id="month-prev" title="ماه پیش" aria-label="ماه پیش">‹</button>
+        <span class="lab" id="month-name"></span>
+        <button class="step" id="month-next" title="ماه بعد" aria-label="ماه بعد">›</button>
+      </div>
+      <div class="head"><span>شنبه</span><span>یک‌شنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنج‌شنبه</span><span>جمعه</span></div>
+      <div class="cal" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>جشن‌های نام‌روز</h2>
+    <p class="lede">هر جشن در دو خوانش جای دیگری دارد. ستون پررنگ، خوانشی است که اکنون انتخاب کرده‌اید. روی هر سطر بزنید تا آن روز روی چرخ بنشیند.</p>
+    <div class="scroll"><table id="feast-table"></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>گاهنبارها</h2>
+    <p class="lede">شش جشن پنج‌روزهٔ فصلی. جایشان را شمار روز از نوروز تعیین می‌کند، پس در هر دو خوانش بر یک تاریخ می‌افتند.</p>
+    <div class="scroll"><table id="gahan-table"></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>سی نام روز</h2>
+    <p class="lede">نام‌ها از امشاسپندان و ایزدان‌اند. دوازده‌تاشان با نام ماه‌ها مشترک است؛ همان‌ها جشن می‌سازند و با کنارهٔ زرد نشان داده شده‌اند.</p>
+    <div class="names" id="name-list"></div>
+  </section>
+
+  <section class="sec">
+    <h2>پنجه</h2>
+    <p class="lede">در گاه‌شماری ۳۰+۵، پس از پایان اسفند پنج روز می‌ماند که نام پنج بخش گاتها را دارند.</p>
+    <div class="names" id="gatha-list"></div>
+  </section>
+
+  <section class="sec">
+    <h2>دو خوانش، یک سال</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="sec" id="method">
+    <h2>روش و راستی‌آزمایی</h2>
+    <p class="lede">هیچ تاریخی در این صفحه از پیش نوشته نشده؛ همه‌چیز همان‌جا در مرورگر شما حساب می‌شود. این بخش می‌گوید با چه قاعده‌ای، و بعد همان محاسبه را جلوی چشم شما می‌آزماید.</p>
+
+    <div class="method-grid">
+      <div class="card">
+        <h3>نام هر روز از کجا می‌آید</h3>
+        <p class="mean">سی نام با ترتیبی ثابت، از اورمزد تا انارام. تفاوت دو خوانش فقط در این است که این سی نام را روی چه ماهی می‌اندازیم.</p>
+        <div class="formula">
+          <b>خوانش رسمی</b> — نام روز همان شمارهٔ روز در ماهِ تقویم رسمی است.
+          <code class="ltr">name = DAYS[ d ]   // d = 1…30؛ روز ۳۱ نام ندارد</code>
+        </div>
+        <div class="formula">
+          <b>خوانش زرتشتی</b> — ماه‌ها سی‌روزه شمرده می‌شوند و شمارش از نوروز پیوسته است.
+          <code class="ltr">n = شمار روز از نوروز (1…365)
+month = ceil( n / 30 )
+name  = DAYS[ ((n - 1) mod 30) + 1 ]
+n &gt; 360  →  پنجه (گاتها)</code>
+        </div>
+        <div class="formula">
+          <b>جشن</b> — آنجا که نام روز با نام ماه یکی شود.
+          <code class="ltr">name(day) == name(month)  →  جشن</code>
+          سده تنها استثناست: آبان‌روز از بهمن‌ماه، صد روز مانده به نوروز.
+        </div>
+        <p class="mean">هر روزی را روی چرخ بزنید: پنل میانی هر دو خوانش را کنار هم می‌گذارد، پس می‌توانید قاعده را با دست بسنجید.</p>
+      </div>
+
+      <div class="card">
+        <h3>تبدیل خورشیدی به میلادی</h3>
+        <p class="mean">تقویم رسمی ایران اخترشناختی است: آغاز سال را لحظهٔ اعتدال بهاری در نصف‌النهار تهران تعیین می‌کند. این صفحه به‌جای محاسبهٔ اعتدال از چرخهٔ حسابیِ ۳۳سالهٔ کبیسه استفاده می‌کند — همان ساختاری که از گاه‌شماری جلالی می‌شناسیم و بورکوفسکی جدول دقیق آن را برای سه هزار سال بیرون آورده است.</p>
+        <div class="formula">
+          <b>مسیر محاسبه</b>
+          <code class="ltr">(سال، ماه، روز) خورشیدی  →  شمارهٔ روز ژولینی  →  (سال، ماه، روز) میلادی</code>
+          چون هر دو سو از یک شمارهٔ یکتای روز می‌گذرند، رفت‌وبرگشت باید دقیقاً به همان روز برگردد. آزمون پایین همین را روی تک‌تکِ روزهای سیصد سال می‌سنجد.
+        </div>
+        <p class="mean">روز هفته از همان شمارهٔ روز ژولینی درمی‌آید، نه از تقویم دستگاه شما، و شنبه سرِ هفته گرفته شده است.</p>
+        <p class="mean"><b>حدِ این روش:</b> برای سال‌های نزدیک، چرخهٔ حسابی و تقویم اخترشناختی یکی‌اند. در سال‌های بسیار دور ممکن است یک روز اختلاف پیدا کنند. دامنهٔ معتبر این صفحه ۱۲۰۰ تا ۱۵۰۰ خورشیدی است و بیرون از آن چیزی نشان داده نمی‌شود.</p>
+      </div>
+    </div>
+
+    <div class="card gap">
+      <h3>آزمون زنده</h3>
+      <p class="verify-state" id="verify-state">در حال اجرای آزمون…</p>
+      <div class="scroll"><table id="verify-table"></table></div>
+      <p class="mean note-after">لنگرها تاریخ‌هایی‌اند که بیرون از این صفحه هم می‌توان راستی‌شان را سنجید. سه آزمون آخر روی داده‌های انبوه اجرا می‌شود: اگر جایی در الگوریتم بلغزد، همین‌جا سرخ می‌شود.</p>
+    </div>
+
+    <div class="card gap">
+      <h3>منابع</h3>
+      <ul class="src">
+        <li>ابوریحان بیرونی، <b>آثارالباقیة عن القرون الخالیة</b> (حدود ۳۹۰ هجری) — کهن‌ترین فهرست به‌هم‌پیوستهٔ نام روزها و جشن‌های ایرانیان.</li>
+        <li>هاشم رضی، <b>گاه‌شماری و جشن‌های ایران باستان</b>.</li>
+        <li>Mary Boyce, <b>Zoroastrians: Their Religious Beliefs and Practices</b> (Routledge, 1979) — فصل گاه‌شماری و گاهنبارها.</li>
+        <li><b>Encyclopædia Iranica</b>، مدخل‌های CALENDARS و GĀHĀNBĀR — <a href="https://iranicaonline.org" rel="noopener">iranicaonline.org</a></li>
+        <li>K. M. Borkowski, <b>The Persian calendar for 3000 years</b>, <i>Earth, Moon and Planets</i> 68 (1995) 151–170 — <a href="https://doi.org/10.1007/BF00671504" rel="noopener">doi.org/10.1007/BF00671504</a>. جدول کبیسه از همین‌جاست.</li>
+        <li><b>jalaali-js</b> (MIT) — پیاده‌سازی مرجع همان الگوریتم، که کد این صفحه از آن پیروی می‌کند: <a href="https://github.com/jalaali/jalaali-js" rel="noopener">github.com/jalaali/jalaali-js</a></li>
+        <li>مؤسسهٔ ژئوفیزیک دانشگاه تهران — مرجع رسمی لحظهٔ تحویل سال در ایران.</li>
+      </ul>
+      <p class="mean note-after">نام‌ها و معناهای کوتاهِ این صفحه از سنتِ رایج گرد آمده‌اند، نه از یک نسخهٔ یگانه. در املای نام‌ها و در جای چند جشن — به‌ویژه دیگان و سده — میان منابع اختلاف هست؛ هرجا اختلاف جدی بوده، صفحه هر دو روایت را نشان می‌دهد و یکی را به‌جای دیگری ننشانده است.</p>
+    </div>
+  </section>
+
+  <footer>
+    نام‌ها و تاریخ‌ها از سنت زرتشتی ایرانی گرفته شده‌اند؛ در منابع اختلاف روایت هست، به‌ویژه در املای نام‌ها و در جای دیگان و سده.
+    تبدیل خورشیدی به میلادی با الگوریتم چرخهٔ ۳۳سالهٔ کبیسه انجام می‌شود و برای سال‌های ۱۲۰۰ تا ۱۵۰۰ معتبر است.
+    <br>کد و داده‌ها: <a href="https://github.com/BehroozBashokooh/namrooz">github.com/BehroozBashokooh/namrooz</a>
+  </footer>
+</div>
+
+<script src="assets/js/jalali.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calendar.js"></script>
+<script src="assets/js/wheel.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/verify.js"></script>
+</body>
+</html>
