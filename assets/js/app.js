@@ -237,6 +237,19 @@
       if (e.key === 'ArrowRight') { stepMonth(-1); }
       else if (e.key === 'ArrowLeft') { stepMonth(1); }
     });
+    var epi = $('epi-jump');
+    if (epi) {
+      var jump = function () {
+        select(S.jy, 1, 1);
+        var pw = document.querySelector('.plate-wrap');
+        if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      epi.addEventListener('click', jump);
+      epi.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); }
+      });
+    }
+
     window.addEventListener('hashchange', function () { readHash(); renderAll(); });
 
     renderStatic();

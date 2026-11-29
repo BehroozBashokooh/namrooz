@@ -224,3 +224,15 @@ footer{margin-top:3rem;padding-block:1.2rem 2.5rem;border-top:1px solid var(--li
 .src b{color:var(--ink);font-weight:500}
 @media (max-width:860px){ .method-grid{grid-template-columns:1fr} }
 .w-leader{stroke:var(--gold);stroke-width:1;opacity:.45}
+
+/* ---------- بیت سرصفحه ---------- */
+.epigraph{margin:1.1rem 0 0;padding:.85rem 1.1rem;background:var(--panel);
+  border:1px solid var(--line-soft);border-inline-start:3px solid var(--saffron);border-radius:12px}
+.beyt{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.1rem 2.4rem;
+  font-family:var(--display);font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.45;color:var(--ink)}
+.epi-key{font-weight:inherit;color:var(--saffron);border-bottom:1px dotted var(--saffron);cursor:pointer}
+.epi-key:hover{color:var(--turq);border-bottom-color:var(--turq)}
+.epi-key:focus-visible{outline:2px solid var(--turq);outline-offset:3px;border-radius:3px}
+.epi-src{margin-top:.45rem;font-size:.8rem;color:var(--ink-3);line-height:1.6}
+.epi-src a{color:var(--ink-3)}
+@media (max-width:620px){ .beyt{grid-template-columns:1fr} .epigraph{padding:.7rem .85rem} }
