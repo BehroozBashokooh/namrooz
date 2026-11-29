@@ -91,7 +91,7 @@
              '<span class="tm"> · ' + D.MONTHS[r.mIdx - 1] + '</span>' : '';
     return '<button class="' + cls.join(' ') + '" data-d="' + jd + '" aria-pressed="false">' +
       '<span class="wd">' + D.WEEK[J.weekday(jy, jm, jd)] + '</span>' +
-      '<span class="num">' + fa(jd) + '</span>' +
+      '<span class="num">' + fa(jd) + '<span class="abjad">' + C.abjad(jd) + '</span></span>' +
       '<span class="greg">' + C.gregEn(g) + '</span>' +
       '<span class="nm">' + (r.name ? '<b>' + r.name + '</b>' + tm : '—') + '</span>' +
       '<span class="fest">' + (top ? top.n : '') + '</span></button>';
@@ -258,6 +258,7 @@
     h += '<div><dt>خوانش رسمی</dt><dd>' + (ra.name || '—') + '</dd></div>';
     h += '<div><dt>خوانش زرتشتی</dt><dd>' + rf.name + (rf.mIdx ? ' از ' + D.MONTHS[rf.mIdx - 1] : ' (پنجه)') + '</dd></div>';
     h += '<div><dt>روز سال</dt><dd>' + fa(J.doyOf(s.jy, s.jm, s.jd)) + ' از ' + fa(J.yearLen(s.jy)) + '</dd></div>';
+    h += '<div><dt>به ابجد</dt><dd>' + C.abjad(s.jd) + ' ' + D.MONTHS[s.jm - 1] + '</dd></div>';
     if (diff > 0) h += '<div><dt>از آن روز</dt><dd>' + fa(diff) + ' روز گذشته</dd></div>';
     else if (diff < 0) h += '<div><dt>تا آن روز</dt><dd>' + fa(-diff) + ' روز مانده</dd></div>';
     else h += '<div><dt>امروز</dt><dd>همین امروز است</dd></div>';

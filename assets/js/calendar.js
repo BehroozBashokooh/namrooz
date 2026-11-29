@@ -6,6 +6,11 @@
   var FA = '۰۱۲۳۴۵۶۷۸۹';
   function fa(n) { return String(n).replace(/\d/g, function (c) { return FA[+c]; }); }
 
+  /* ارقام ابجد — شمارهٔ روز به حروف، چنان‌که در تقویم‌های کهن می‌نوشتند */
+  var ABJ_ONES = ['', 'ا', 'ب', 'ج', 'د', 'ه', 'و', 'ز', 'ح', 'ط'];
+  var ABJ_TENS = ['', 'ی', 'ک', 'ل'];
+  function abjad(n) { return ABJ_TENS[Math.floor(n / 10)] + ABJ_ONES[n % 10]; }
+
   /* نام روز در خوانش داده‌شده.
      rasmi: نام = شمارهٔ روز در ماهِ رسمی.  fasli: ماه‌های سی‌روزه از نوروز. */
   function reading(jy, jm, jd, mode) {
@@ -81,7 +86,7 @@
   function gregEn(g) { return g.gd + ' ' + D.GREG_EN[g.gm - 1]; }
 
   global.Cal = {
-    fa: fa, reading: reading, festivals: festivals, monthSpans: monthSpans,
+    fa: fa, abjad: abjad, reading: reading, festivals: festivals, monthSpans: monthSpans,
     jashnDate: jashnDate, gregFa: gregFa, gregEn: gregEn, lastWedOfYear: lastWedOfYear
   };
 }(window));
